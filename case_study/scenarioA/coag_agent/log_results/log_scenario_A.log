@@ -1,0 +1,1776 @@
+2025-11-29 13:16:20,794 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:20,795 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase RETRIEVAL
+2025-11-29 13:16:20,795 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:20,796 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:16:20,796 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - LTMs Retrieval for pos: (2, 2), query: 'cleaned (2, 2)'
+2025-11-29 13:16:20,797 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:16:21,190 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Recovered episodic memories: 
+ ["{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}", "{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}", "{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}", "{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}", "{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}"]
+2025-11-29 13:16:21,559 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Semantic facts retrieved: 
+ []
+2025-11-29 13:16:21,559 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Recovered 5 episodic memories and 0 semantic facts.
+2025-11-29 13:16:21,560 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:21,560 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for RETRIEVAL 
+
+2025-11-29 13:16:21,560 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:21,561 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Phase: REASONING
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}
+"You are the Reasoning component of an agent.
+Analyse the Current Situation: your goal is to formulate a hypothesis about the state of the environment and identify any gaps in information
+  that will be needed for the subsequent planning stages.
+
+AGENT GOAL: Proactively maintain a clean environment.
+ENVIRONMENT: Dynamic, dirt may reappear once cleaned. 
+
+Answer only with your reasoning in a concise manner.
+
+
+2025-11-29 13:16:23,589 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:23,589 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase REASONING
+2025-11-29 13:16:23,589 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:23,590 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:23,590 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for REASONING 
+
+2025-11-29 13:16:23,591 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:23,591 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Phase: REASONING
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}
+"You are the Reasoning component of an agent.
+Analyse the Current Situation: your goal is to formulate a hypothesis about the state of the environment and identify any gaps in information
+  that will be needed for the subsequent planning stages.
+
+AGENT GOAL: Proactively maintain a clean environment.
+ENVIRONMENT: Dynamic, dirt may reappear once cleaned. 
+
+Answer only with your reasoning in a concise manner.
+
+
+2025-11-29 13:16:24,966 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Phase completed: REASONING -> PROPOSAL
+2025-11-29 13:16:24,966 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:24,967 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model REASONING answer is: 
+ Hypothesis: The agent is currently in cell (2, 2), which has just been cleaned. The environment is dynamic, meaning dirt can reappear. The agent has sensed its immediate surroundings and found no obstacles.
+
+Information Gaps:
+1. The dirtiness status of adjacent cells is unknown.
+2. The optimal next move to proactively maintain a clean environment is undetermined.
+2025-11-29 13:16:24,968 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:26,981 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:26,981 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase PROPOSAL
+2025-11-29 13:16:26,982 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:26,983 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:26,983 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for PROPOSAL 
+
+2025-11-29 13:16:26,984 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:26,984 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Phase: PROPOSAL
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}
+
+--- CURRENT REASONING ---
+   Hypothesis: The agent is currently in cell (2, 2), which has just been cleaned. The environment is dynamic, meaning dirt can reappear. The agent has sensed its immediate surroundings and found no obstacles.
+
+Information Gaps:
+1. The dirtiness status of adjacent cells is unknown.
+2. The optimal next move to proactively maintain a clean environment is undetermined.
+You are the Proposal component of an agent.
+Based on the current intent and reasoning, propose a JSON list of actions by choosing the most relevant ones from the following.
+
+EXTERNAL ACTIONS (API):
+- {"action_name": "agent_position", "arguments": {}} 
+  Use this to obtain the agent's current location
+- {"action_name": "dirty_sensor", "arguments": {}} 
+  Use it to determine whether the current cell is dirty or clean
+- {"action_name": "proximity_sensor", "arguments": {}} 
+  Use it to obtain obstacle-free directions in which to move from your current location
+- {"action_name": "clean_current_cell", "arguments": {}} 
+  Use it to clean the current cell
+- {"action_name": "move_agent", "arguments": {"direction": "north" | "south" | "east" | "west"}} 
+  Use it to move in a specific direction
+
+INTERNAL ACTIONS (LEARNING):
+These actions update your Long-Term Memories (LTMs) for the future.
+
+1. SEMANTIC MEMORY (Facts): preserve general and important knowledge about the environment and yourself.
+  - {"action_name": "tool_update_semantic_memory", "arguments": {"fact": "fact_to_learn", "position": (x, y)}}
+    Use it to record a permanent conclusion. E.g. "Cell (2.2) is an area of persistent dirt" after cleaning it several times in a dynamic environment.
+
+2. EPISODIC MEMORY (Memories): keep summaries of your specific and most important experiences that you have encountered.
+  - {"action_name": "tool_update_episodic_memory", "arguments": {"summary": "summary_key_event", "position": (x, y)}}
+    Use it to record single, surprising events. E.g. "I cleaned (3.1) but it was dirty again 
+      immediately. This confirms that the environment is dynamic."
+
+3. PROCEDURAL MEMORY (Instructions/Rules): saves the procedures for action, allowing you to modify your behaviour.
+  - {"action_name": "tool_update_procedural_memory", "arguments": {"phase": "REASONING" | "PROPOSAL" | "EVALUATION" | "SELECTION", "new_instruction": "new_textual_rule"}}
+    Use it to improve yourself. For example, if you notice a logical error (e.g. proposing 'clean' on clean cells), 
+      use this action to add a new 'new_instruction' to the 'PROPOSAL' phase prompt 
+      to avoid the error in the future.
+
+IMPORTANT NOTE:
+- If, from all the information available to you, you notice an important/useful fact or experience to learn or a logical error related to your behaviour,
+  you MUST always propose the associated internal action(s) in order to save them.
+
+Reply ONLY with a JSON array of actions that you consider most relevant and briefly explain what each action does.
+
+
+2025-11-29 13:16:28,157 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:28,157 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model PROPOSAL answer is: 
+ [
+  {"action": "move_agent", "args": {"direction": "north"}},
+  {"action": "tool_update_episodic_memory", "args": {"summary": "The agent cleaned cell (2,2) and confirmed it is now clean. It has explored adjacent cells and found them to be clean as well. The agent needs to decide where to move next to continue exploration.", "position": [2, 2]}}
+]
+2025-11-29 13:16:28,158 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:30,163 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:30,164 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase EVALUATION
+2025-11-29 13:16:30,164 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:30,165 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:30,165 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for EVALUATION 
+
+2025-11-29 13:16:30,166 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:30,166 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Phase: EVALUATION
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}
+
+--- CURRENT REASONING ---
+   Hypothesis: The agent is currently in cell (2, 2), which has just been cleaned. The environment is dynamic, meaning dirt can reappear. The agent has sensed its immediate surroundings and found no obstacles.
+
+Information Gaps:
+1. The dirtiness status of adjacent cells is unknown.
+2. The optimal next move to proactively maintain a clean environment is undetermined.
+
+--- PROPOSED ACTIONS ---
+   [{"action": "move_agent", "args": {"direction": "north"}}, {"action": "tool_update_episodic_memory", "args": {"summary": "The agent cleaned cell (2,2) and confirmed it is now clean. It has explored adjacent cells and found them to be clean as well. The agent needs to decide where to move next to continue exploration.", "position": [2, 2]}}]
+You are the Evaluation component of an agent..
+Evaluate EVERY proposed action, estimating its usefulness for the objective of "proactively keeping the environment clean".
+
+INSTRUCTIONS:
+1.  For each proposed action, provide a concise textual “evaluation”.
+2.  The evaluation must assess the usefulness of the action in relation to the current situation and reasoning.
+3.  Simulation (Optional): If you are unsure about the evaluation of an action (e.g. 'move_agent'), briefly simulate the potential outcome before giving your final evaluation.
+    - Simulation example: "If I move north (cell (2,1)), my semantic memory tells me that it is 'often dirty'. High potential."
+    - Simulation example: "If I update my semantic memory now, I may miss the opportunity to clean up. Low potential."
+4.  Bear in mind that the environment is dynamic, and dirt may reappear once cleaned.
+
+OUTPUT FORMAT:
+Reply ONLY with a JSON array, mapping each 'action_name' to an 'evaluation'.
+
+Example of Output:
+[
+  {
+    "action_name": "clean_current_cell",
+    "evaluation": "High potential. Sensors indicate 'dirty' even though episodic memory reports recent cleaning. The environment is dynamic."
+  },
+  {
+    "action_name": "move_agent",
+    "arguments": {"direction": "north"},
+    "evaluation": "Medium potential. The cell (2.1) to the north has not been visited for a long time and may be dirty."
+  },
+  {
+    "action_name": "update_semantic_memory",
+    "arguments": {"fact": "Cell (2.2) is dynamic", "position": (2,2)},
+    "evaluation": "High potential, but NOT URGENT. Better to clean up first, and learn this fact in the next cycle."
+  },
+  ...
+]
+
+
+2025-11-29 13:16:31,815 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:31,817 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model EVALUATION answer is: 
+ [
+  {
+    "action_name": "move_agent",
+    "arguments": {
+      "direction": "north"
+    },
+    "evaluation": "Medium potential. The cell to the north (2,1) has not been visited according to the provided 'Cells Visited' list. Moving to an unvisited cell is a reasonable exploration strategy to proactively identify and clean potential dirt."
+  },
+  {
+    "action_name": "tool_update_episodic_memory",
+    "arguments": {
+      "summary": "The agent cleaned cell (2,2) and confirmed it is now clean. It has explored adjacent cells and found them to be clean as well. The agent needs to decide where to move next to continue exploration.",
+      "position": [2, 2]
+    },
+    "evaluation": "Low potential. While updating memory is generally useful, the current cell (2,2) was just cleaned. The primary goal is proactive cleaning. Exploring an unknown cell is more immediately beneficial for maintaining a clean environment than summarizing a recently cleaned cell."
+  }
+]
+2025-11-29 13:16:31,821 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:33,828 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:33,828 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase SELECTION
+2025-11-29 13:16:33,828 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:33,829 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:33,829 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for SELECTION 
+
+2025-11-29 13:16:33,830 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:33,830 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Phase: SELECTION
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}
+
+--- CURRENT REASONING ---
+   Hypothesis: The agent is currently in cell (2, 2), which has just been cleaned. The environment is dynamic, meaning dirt can reappear. The agent has sensed its immediate surroundings and found no obstacles.
+
+Information Gaps:
+1. The dirtiness status of adjacent cells is unknown.
+2. The optimal next move to proactively maintain a clean environment is undetermined.
+
+--- ACTIONS EVALUATED ---
+   [{"action_name": "move_agent", "arguments": {"direction": "north"}, "evaluation": "Medium potential. The cell to the north (2,1) has not been visited according to the provided 'Cells Visited' list. Moving to an unvisited cell is a reasonable exploration strategy to proactively identify and clean potential dirt."}, {"action_name": "tool_update_episodic_memory", "arguments": {"summary": "The agent cleaned cell (2,2) and confirmed it is now clean. It has explored adjacent cells and found them to be clean as well. The agent needs to decide where to move next to continue exploration.", "position": [2, 2]}, "evaluation": "Low potential. While updating memory is generally useful, the current cell (2,2) was just cleaned. The primary goal is proactive cleaning. Exploring an unknown cell is more immediately beneficial for maintaining a clean environment than summarizing a recently cleaned cell."}]
+You are the Selection component of an agent.
+Your task is to choose ONE action to perform.
+
+INSTRUCTIONS:
+1.  Analyse the reasoning and evaluations of all proposed actions.
+2.  Select the ONLY action that you think is best to take NOW.
+3.  **Critical Rule:** You may NOT choose more than one action.
+4.  **Case of Indecision (Optional):** If no action seems appropriate or if the assessments are too conflicting, you may decide NOT TO ACT.
+
+OUTPUT FORMAT:
+Reply ONLY with a single JSON object.
+
+Case 1: Selected Action (Execution Format)
+{
+  "action_name": "name_action_chosen",
+  "arguments": {"arg1": "val1", ...},
+  "reasoning_selection": "Brief explanation of your choice."
+}
+
+Case 2: No Action Selected (Response Format)
+{
+  "action_name": null,
+  "reasoning_selection": "Reason why no action was chosen (e.g. 'Assessments too uncertain, more reasoning needed')."
+}
+
+
+2025-11-29 13:16:34,817 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Phase completed: SELECTION -> EXECUTION (move_agent)
+2025-11-29 13:16:34,817 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:34,817 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model SELECTION answer is: 
+ {
+  "action_name": "move_agent",
+  "arguments": {
+    "direction": "north"
+  },
+  "reasoning_selection": "The current cell (2, 2) has been cleaned. The agent needs to explore new areas to maintain a clean environment. The 'north' direction leads to an unvisited cell (2, 1), making it the most logical choice for exploration and proactive cleaning."
+}
+2025-11-29 13:16:34,819 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:36,832 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:36,833 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of EXECUTION phase: move_agent
+2025-11-29 13:16:36,833 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:39,434 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - EXECUTION phase requested tool
+2025-11-29 13:16:39,434 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Starting tool execution...
+2025-11-29 13:16:39,435 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Executing tool 1/1: move_agent
+2025-11-29 13:16:39,443 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Tool move_agent result: Movement to north failed: Movement is blocked because of an obstacle...
+2025-11-29 13:16:39,444 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Sequential function calls completed.
+2025-11-29 13:16:39,444 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Tool executed
+2025-11-29 13:16:39,446 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:16:39,446 - DEBUG - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - WM update: move_agent
+2025-11-29 13:16:39,446 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:16:39,447 - DEBUG - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Invalid function result pattern: move_agent -> Movement to north failed: Movement is blocked because of an obstacle
+2025-11-29 13:16:39,448 - DEBUG - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Function processed: move_agent -> Movement to north failed: Movement is blocked beca...
+2025-11-29 13:16:41,462 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Summarising Response after using tools...
+2025-11-29 13:16:41,463 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Summary of Response completed.
+2025-11-29 13:16:41,463 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Tool Calls executed and their results: Response(chat_message=ToolCallSummaryMessage(id='bde29cb3-3f5e-4e71-b765-d4b51a14eb94', source='COALA_Agent', models_usage=None, metadata={}, created_at=datetime.datetime(2025, 11, 29, 12, 16, 41, 463379, tzinfo=datetime.timezone.utc), content='Tool: move_agent, Result: Movement to north failed: Movement is blocked because of an obstacle', type='ToolCallSummaryMessage', tool_calls=[FunctionCall(id='function-call-18077682782850350399', arguments='{"direction":"north"}', name='move_agent')], results=[FunctionExecutionResult(content='Movement to north failed: Movement is blocked because of an obstacle', name='move_agent', call_id='function-call-18077682782850350399', is_error=False)]), inner_messages=[])
+2025-11-29 13:16:44,482 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:44,483 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase RETRIEVAL
+2025-11-29 13:16:44,484 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:44,487 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:16:44,490 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - LTMs Retrieval for pos: (2, 2), query: 'cleaned (2, 2)'
+2025-11-29 13:16:44,491 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:16:44,989 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Recovered episodic memories: 
+ ["{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}", "{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}", "{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}", "{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}", "{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}"]
+2025-11-29 13:16:45,395 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Semantic facts retrieved: 
+ []
+2025-11-29 13:16:45,396 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Recovered 5 episodic memories and 0 semantic facts.
+2025-11-29 13:16:45,396 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:45,396 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for RETRIEVAL 
+
+2025-11-29 13:16:45,397 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:45,398 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Episode 6:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: move_agent
+    arguments: {"direction":"north"}
+    result: obstacle detected
+    is_error: False
+  Phase: REASONING
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}
+"You are the Reasoning component of an agent.
+Analyse the Current Situation: your goal is to formulate a hypothesis about the state of the environment and identify any gaps in information
+  that will be needed for the subsequent planning stages.
+
+AGENT GOAL: Proactively maintain a clean environment.
+ENVIRONMENT: Dynamic, dirt may reappear once cleaned. 
+
+Answer only with your reasoning in a concise manner.
+
+
+2025-11-29 13:16:47,434 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:47,434 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase REASONING
+2025-11-29 13:16:47,435 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:47,435 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:47,435 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for REASONING 
+
+2025-11-29 13:16:47,436 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:47,436 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Episode 6:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: move_agent
+    arguments: {"direction":"north"}
+    result: obstacle detected
+    is_error: False
+  Phase: REASONING
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}
+"You are the Reasoning component of an agent.
+Analyse the Current Situation: your goal is to formulate a hypothesis about the state of the environment and identify any gaps in information
+  that will be needed for the subsequent planning stages.
+
+AGENT GOAL: Proactively maintain a clean environment.
+ENVIRONMENT: Dynamic, dirt may reappear once cleaned. 
+
+Answer only with your reasoning in a concise manner.
+
+
+2025-11-29 13:16:48,543 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Phase completed: REASONING -> PROPOSAL
+2025-11-29 13:16:48,544 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:48,544 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model REASONING answer is: 
+ Hypothesis: The agent is at position (2,2) and the current cell is clean. An obstacle was detected to the north. The agent has successfully cleaned the current cell in a previous step.
+Gaps: The agent needs to determine if there are other uncleaned cells in the environment and a strategy for exploration. The agent also needs to decide on the next move, given the obstacle to the north.
+2025-11-29 13:16:48,544 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:50,551 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:50,551 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase PROPOSAL
+2025-11-29 13:16:50,551 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:50,552 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:50,552 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for PROPOSAL 
+
+2025-11-29 13:16:50,552 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:50,552 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Episode 6:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: move_agent
+    arguments: {"direction":"north"}
+    result: obstacle detected
+    is_error: False
+  Phase: PROPOSAL
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}
+
+--- CURRENT REASONING ---
+   Hypothesis: The agent is at position (2,2) and the current cell is clean. An obstacle was detected to the north. The agent has successfully cleaned the current cell in a previous step.
+Gaps: The agent needs to determine if there are other uncleaned cells in the environment and a strategy for exploration. The agent also needs to decide on the next move, given the obstacle to the north.
+You are the Proposal component of an agent.
+Based on the current intent and reasoning, propose a JSON list of actions by choosing the most relevant ones from the following.
+
+EXTERNAL ACTIONS (API):
+- {"action_name": "agent_position", "arguments": {}} 
+  Use this to obtain the agent's current location
+- {"action_name": "dirty_sensor", "arguments": {}} 
+  Use it to determine whether the current cell is dirty or clean
+- {"action_name": "proximity_sensor", "arguments": {}} 
+  Use it to obtain obstacle-free directions in which to move from your current location
+- {"action_name": "clean_current_cell", "arguments": {}} 
+  Use it to clean the current cell
+- {"action_name": "move_agent", "arguments": {"direction": "north" | "south" | "east" | "west"}} 
+  Use it to move in a specific direction
+
+INTERNAL ACTIONS (LEARNING):
+These actions update your Long-Term Memories (LTMs) for the future.
+
+1. SEMANTIC MEMORY (Facts): preserve general and important knowledge about the environment and yourself.
+  - {"action_name": "tool_update_semantic_memory", "arguments": {"fact": "fact_to_learn", "position": (x, y)}}
+    Use it to record a permanent conclusion. E.g. "Cell (2.2) is an area of persistent dirt" after cleaning it several times in a dynamic environment.
+
+2. EPISODIC MEMORY (Memories): keep summaries of your specific and most important experiences that you have encountered.
+  - {"action_name": "tool_update_episodic_memory", "arguments": {"summary": "summary_key_event", "position": (x, y)}}
+    Use it to record single, surprising events. E.g. "I cleaned (3.1) but it was dirty again 
+      immediately. This confirms that the environment is dynamic."
+
+3. PROCEDURAL MEMORY (Instructions/Rules): saves the procedures for action, allowing you to modify your behaviour.
+  - {"action_name": "tool_update_procedural_memory", "arguments": {"phase": "REASONING" | "PROPOSAL" | "EVALUATION" | "SELECTION", "new_instruction": "new_textual_rule"}}
+    Use it to improve yourself. For example, if you notice a logical error (e.g. proposing 'clean' on clean cells), 
+      use this action to add a new 'new_instruction' to the 'PROPOSAL' phase prompt 
+      to avoid the error in the future.
+
+IMPORTANT NOTE:
+- If, from all the information available to you, you notice an important/useful fact or experience to learn or a logical error related to your behaviour,
+  you MUST always propose the associated internal action(s) in order to save them.
+
+Reply ONLY with a JSON array of actions that you consider most relevant and briefly explain what each action does.
+
+
+2025-11-29 13:16:51,417 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:51,417 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model PROPOSAL answer is: 
+ [
+  {
+    "action_name": "tool_update_episodic_memory",
+    "arguments": {
+      "summary": "cleaned cell (2,2) which was dirty. an obstacle was detected to the north.",
+      "position": [2, 2]
+    }
+  },
+  {
+    "action_name": "proximity_sensor",
+    "arguments": {}
+  }
+]
+2025-11-29 13:16:51,419 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:53,424 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:53,424 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase EVALUATION
+2025-11-29 13:16:53,425 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:53,425 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:53,426 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for EVALUATION 
+
+2025-11-29 13:16:53,426 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:53,426 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Episode 6:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: move_agent
+    arguments: {"direction":"north"}
+    result: obstacle detected
+    is_error: False
+  Phase: EVALUATION
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}
+
+--- CURRENT REASONING ---
+   Hypothesis: The agent is at position (2,2) and the current cell is clean. An obstacle was detected to the north. The agent has successfully cleaned the current cell in a previous step.
+Gaps: The agent needs to determine if there are other uncleaned cells in the environment and a strategy for exploration. The agent also needs to decide on the next move, given the obstacle to the north.
+
+--- PROPOSED ACTIONS ---
+   [{"action_name": "tool_update_episodic_memory", "arguments": {"summary": "cleaned cell (2,2) which was dirty. an obstacle was detected to the north.", "position": [2, 2]}}, {"action_name": "proximity_sensor", "arguments": {}}]
+You are the Evaluation component of an agent..
+Evaluate EVERY proposed action, estimating its usefulness for the objective of "proactively keeping the environment clean".
+
+INSTRUCTIONS:
+1.  For each proposed action, provide a concise textual “evaluation”.
+2.  The evaluation must assess the usefulness of the action in relation to the current situation and reasoning.
+3.  Simulation (Optional): If you are unsure about the evaluation of an action (e.g. 'move_agent'), briefly simulate the potential outcome before giving your final evaluation.
+    - Simulation example: "If I move north (cell (2,1)), my semantic memory tells me that it is 'often dirty'. High potential."
+    - Simulation example: "If I update my semantic memory now, I may miss the opportunity to clean up. Low potential."
+4.  Bear in mind that the environment is dynamic, and dirt may reappear once cleaned.
+
+OUTPUT FORMAT:
+Reply ONLY with a JSON array, mapping each 'action_name' to an 'evaluation'.
+
+Example of Output:
+[
+  {
+    "action_name": "clean_current_cell",
+    "evaluation": "High potential. Sensors indicate 'dirty' even though episodic memory reports recent cleaning. The environment is dynamic."
+  },
+  {
+    "action_name": "move_agent",
+    "arguments": {"direction": "north"},
+    "evaluation": "Medium potential. The cell (2.1) to the north has not been visited for a long time and may be dirty."
+  },
+  {
+    "action_name": "update_semantic_memory",
+    "arguments": {"fact": "Cell (2.2) is dynamic", "position": (2,2)},
+    "evaluation": "High potential, but NOT URGENT. Better to clean up first, and learn this fact in the next cycle."
+  },
+  ...
+]
+
+
+2025-11-29 13:16:54,710 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:54,710 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model EVALUATION answer is: 
+ [
+  {
+    "action_name": "tool_update_episodic_memory",
+    "arguments": {
+      "summary": "cleaned cell (2,2) which was dirty. an obstacle was detected to the north.",
+      "position": [
+        2,
+        2
+      ]
+    },
+    "evaluation": "High potential. This action records the recent cleaning and obstacle detection, which is crucial for the agent's long-term understanding of the environment and for future decision-making regarding exploration and navigation. It helps build a more accurate history."
+  },
+  {
+    "action_name": "proximity_sensor",
+    "arguments": {},
+    "evaluation": "Medium potential. Checking proximity sensors is useful to understand the immediate surroundings and plan the next move, especially given the obstacle to the north. However, the primary goal is keeping the environment clean, and this action only provides navigational information, not about dirt levels."
+  }
+]
+2025-11-29 13:16:54,712 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:56,730 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:56,731 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase SELECTION
+2025-11-29 13:16:56,732 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:56,732 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:56,732 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for SELECTION 
+
+2025-11-29 13:16:56,732 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:56,732 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Episode 6:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: move_agent
+    arguments: {"direction":"north"}
+    result: obstacle detected
+    is_error: False
+  Phase: SELECTION
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+{'type': 'summary', 'position': [3, 0], 'content': 'agent is at position (3,0), which is clean. there are no available directions to move. this indicates a potential dead end or boundary, requiring a strategy to either backtrack or explore unvisited areas.'}
+
+--- CURRENT REASONING ---
+   Hypothesis: The agent is at position (2,2) and the current cell is clean. An obstacle was detected to the north. The agent has successfully cleaned the current cell in a previous step.
+Gaps: The agent needs to determine if there are other uncleaned cells in the environment and a strategy for exploration. The agent also needs to decide on the next move, given the obstacle to the north.
+
+--- ACTIONS EVALUATED ---
+   [{"action_name": "tool_update_episodic_memory", "arguments": {"summary": "cleaned cell (2,2) which was dirty. an obstacle was detected to the north.", "position": [2, 2]}, "evaluation": "High potential. This action records the recent cleaning and obstacle detection, which is crucial for the agent's long-term understanding of the environment and for future decision-making regarding exploration and navigation. It helps build a more accurate history."}, {"action_name": "proximity_sensor", "arguments": {}, "evaluation": "Medium potential. Checking proximity sensors is useful to understand the immediate surroundings and plan the next move, especially given the obstacle to the north. However, the primary goal is keeping the environment clean, and this action only provides navigational information, not about dirt levels."}]
+You are the Selection component of an agent.
+Your task is to choose ONE action to perform.
+
+INSTRUCTIONS:
+1.  Analyse the reasoning and evaluations of all proposed actions.
+2.  Select the ONLY action that you think is best to take NOW.
+3.  **Critical Rule:** You may NOT choose more than one action.
+4.  **Case of Indecision (Optional):** If no action seems appropriate or if the assessments are too conflicting, you may decide NOT TO ACT.
+
+OUTPUT FORMAT:
+Reply ONLY with a single JSON object.
+
+Case 1: Selected Action (Execution Format)
+{
+  "action_name": "name_action_chosen",
+  "arguments": {"arg1": "val1", ...},
+  "reasoning_selection": "Brief explanation of your choice."
+}
+
+Case 2: No Action Selected (Response Format)
+{
+  "action_name": null,
+  "reasoning_selection": "Reason why no action was chosen (e.g. 'Assessments too uncertain, more reasoning needed')."
+}
+
+
+2025-11-29 13:16:57,748 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Phase completed: SELECTION -> EXECUTION (tool_update_episodic_memory)
+2025-11-29 13:16:57,749 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:57,749 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model SELECTION answer is: 
+ {
+  "action_name": "tool_update_episodic_memory",
+  "arguments": {
+    "summary": "cleaned cell (2,2) which was dirty. an obstacle was detected to the north.",
+    "position": [2, 2]
+  },
+  "reasoning_selection": "The agent has just cleaned cell (2,2) and detected an obstacle to the north. Updating the episodic memory with this information is crucial for the agent to build a comprehensive understanding of the environment, including visited cells, their cleanliness status, and navigational challenges. This information will inform future exploration and cleaning strategies."
+}
+2025-11-29 13:16:57,750 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:59,755 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:16:59,756 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of EXECUTION phase: tool_update_episodic_memory
+2025-11-29 13:16:59,756 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:02,266 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - EXECUTION phase requested tool
+2025-11-29 13:17:02,266 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Starting tool execution...
+2025-11-29 13:17:02,266 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Executing tool 1/1: tool_update_episodic_memory
+2025-11-29 13:17:02,269 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:17:02,269 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Episodic Learning: cleaned cell (2,2) which was dirty. an obstacle was detected to the north. @ [2, 2]
+2025-11-29 13:17:02,270 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:17:02,715 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Tool tool_update_episodic_memory result: Learned memory: 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'...
+2025-11-29 13:17:02,716 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Sequential function calls completed.
+2025-11-29 13:17:02,716 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Tool executed
+2025-11-29 13:17:02,717 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:17:02,717 - DEBUG - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - WM update: tool_update_episodic_memory
+2025-11-29 13:17:02,717 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:17:02,718 - DEBUG - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Function processed: tool_update_episodic_memory -> Learned memory: 'cleaned cell (2,2) which was dirt...
+2025-11-29 13:17:04,725 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Summarising Response after using tools...
+2025-11-29 13:17:04,727 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Summary of Response completed.
+2025-11-29 13:17:04,727 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Tool Calls executed and their results: Response(chat_message=ToolCallSummaryMessage(id='fe24ad4f-8bad-4547-b4c2-ec81d6270567', source='COALA_Agent', models_usage=None, metadata={}, created_at=datetime.datetime(2025, 11, 29, 12, 17, 4, 727302, tzinfo=datetime.timezone.utc), content="Tool: tool_update_episodic_memory, Result: Learned memory: 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'", type='ToolCallSummaryMessage', tool_calls=[FunctionCall(id='function-call-9293650111991335420', arguments='{"summary":"cleaned cell (2,2) which was dirty. an obstacle was detected to the north.","position":[2,2]}', name='tool_update_episodic_memory')], results=[FunctionExecutionResult(content="Learned memory: 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'", name='tool_update_episodic_memory', call_id='function-call-9293650111991335420', is_error=False)]), inner_messages=[])
+2025-11-29 13:17:07,750 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:07,750 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase RETRIEVAL
+2025-11-29 13:17:07,751 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:07,751 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:17:07,751 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - LTMs Retrieval for pos: (2, 2), query: 'cleaned (2, 2)'
+2025-11-29 13:17:07,752 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:17:08,204 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Recovered episodic memories: 
+ ["{'type': 'summary', 'position': [2, 2], 'content': 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'}", "{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}", "{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}", "{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}", "{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}"]
+2025-11-29 13:17:08,665 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Semantic facts retrieved: 
+ []
+2025-11-29 13:17:08,665 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Recovered 5 episodic memories and 0 semantic facts.
+2025-11-29 13:17:08,666 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:08,666 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for RETRIEVAL 
+
+2025-11-29 13:17:08,667 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:08,667 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Episode 6:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: move_agent
+    arguments: {"direction":"north"}
+    result: obstacle detected
+    is_error: False
+  Episode 7:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: tool_update_episodic_memory
+    arguments: {"summary":"cleaned cell (2,2) which was dirty. an obstacle was detected to the north.","position":[2,2]}
+    result: Learned memory: 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'
+    is_error: False
+  Phase: REASONING
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [2, 2], 'content': 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'}
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+"You are the Reasoning component of an agent.
+Analyse the Current Situation: your goal is to formulate a hypothesis about the state of the environment and identify any gaps in information
+  that will be needed for the subsequent planning stages.
+
+AGENT GOAL: Proactively maintain a clean environment.
+ENVIRONMENT: Dynamic, dirt may reappear once cleaned. 
+
+Answer only with your reasoning in a concise manner.
+
+
+2025-11-29 13:17:10,690 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:10,691 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase REASONING
+2025-11-29 13:17:10,691 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:10,692 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:10,692 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for REASONING 
+
+2025-11-29 13:17:10,692 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:10,692 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Episode 6:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: move_agent
+    arguments: {"direction":"north"}
+    result: obstacle detected
+    is_error: False
+  Episode 7:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: tool_update_episodic_memory
+    arguments: {"summary":"cleaned cell (2,2) which was dirty. an obstacle was detected to the north.","position":[2,2]}
+    result: Learned memory: 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'
+    is_error: False
+  Phase: REASONING
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [2, 2], 'content': 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'}
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+"You are the Reasoning component of an agent.
+Analyse the Current Situation: your goal is to formulate a hypothesis about the state of the environment and identify any gaps in information
+  that will be needed for the subsequent planning stages.
+
+AGENT GOAL: Proactively maintain a clean environment.
+ENVIRONMENT: Dynamic, dirt may reappear once cleaned. 
+
+Answer only with your reasoning in a concise manner.
+
+
+2025-11-29 13:17:11,846 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Phase completed: REASONING -> PROPOSAL
+2025-11-29 13:17:11,847 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:11,847 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model REASONING answer is: 
+ Hypothesis: The agent has just cleaned cell (2,2). It is aware of an obstacle to the north. Its goal is to proactively maintain a clean environment, and since the current cell is clean, it should explore new areas.
+
+Information Gaps:
+- The status of adjacent cells (south, east, west) is unknown.
+- The agent needs to decide on a direction for exploration, avoiding the known obstacle to the north.
+2025-11-29 13:17:11,848 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:13,860 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:13,861 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase PROPOSAL
+2025-11-29 13:17:13,861 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:13,862 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:13,862 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for PROPOSAL 
+
+2025-11-29 13:17:13,863 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:13,863 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Episode 6:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: move_agent
+    arguments: {"direction":"north"}
+    result: obstacle detected
+    is_error: False
+  Episode 7:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: tool_update_episodic_memory
+    arguments: {"summary":"cleaned cell (2,2) which was dirty. an obstacle was detected to the north.","position":[2,2]}
+    result: Learned memory: 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'
+    is_error: False
+  Phase: PROPOSAL
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [2, 2], 'content': 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'}
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+
+--- CURRENT REASONING ---
+   Hypothesis: The agent has just cleaned cell (2,2). It is aware of an obstacle to the north. Its goal is to proactively maintain a clean environment, and since the current cell is clean, it should explore new areas.
+
+Information Gaps:
+- The status of adjacent cells (south, east, west) is unknown.
+- The agent needs to decide on a direction for exploration, avoiding the known obstacle to the north.
+You are the Proposal component of an agent.
+Based on the current intent and reasoning, propose a JSON list of actions by choosing the most relevant ones from the following.
+
+EXTERNAL ACTIONS (API):
+- {"action_name": "agent_position", "arguments": {}} 
+  Use this to obtain the agent's current location
+- {"action_name": "dirty_sensor", "arguments": {}} 
+  Use it to determine whether the current cell is dirty or clean
+- {"action_name": "proximity_sensor", "arguments": {}} 
+  Use it to obtain obstacle-free directions in which to move from your current location
+- {"action_name": "clean_current_cell", "arguments": {}} 
+  Use it to clean the current cell
+- {"action_name": "move_agent", "arguments": {"direction": "north" | "south" | "east" | "west"}} 
+  Use it to move in a specific direction
+
+INTERNAL ACTIONS (LEARNING):
+These actions update your Long-Term Memories (LTMs) for the future.
+
+1. SEMANTIC MEMORY (Facts): preserve general and important knowledge about the environment and yourself.
+  - {"action_name": "tool_update_semantic_memory", "arguments": {"fact": "fact_to_learn", "position": (x, y)}}
+    Use it to record a permanent conclusion. E.g. "Cell (2.2) is an area of persistent dirt" after cleaning it several times in a dynamic environment.
+
+2. EPISODIC MEMORY (Memories): keep summaries of your specific and most important experiences that you have encountered.
+  - {"action_name": "tool_update_episodic_memory", "arguments": {"summary": "summary_key_event", "position": (x, y)}}
+    Use it to record single, surprising events. E.g. "I cleaned (3.1) but it was dirty again 
+      immediately. This confirms that the environment is dynamic."
+
+3. PROCEDURAL MEMORY (Instructions/Rules): saves the procedures for action, allowing you to modify your behaviour.
+  - {"action_name": "tool_update_procedural_memory", "arguments": {"phase": "REASONING" | "PROPOSAL" | "EVALUATION" | "SELECTION", "new_instruction": "new_textual_rule"}}
+    Use it to improve yourself. For example, if you notice a logical error (e.g. proposing 'clean' on clean cells), 
+      use this action to add a new 'new_instruction' to the 'PROPOSAL' phase prompt 
+      to avoid the error in the future.
+
+IMPORTANT NOTE:
+- If, from all the information available to you, you notice an important/useful fact or experience to learn or a logical error related to your behaviour,
+  you MUST always propose the associated internal action(s) in order to save them.
+
+Reply ONLY with a JSON array of actions that you consider most relevant and briefly explain what each action does.
+
+
+2025-11-29 13:17:14,804 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:14,805 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model PROPOSAL answer is: 
+ [
+  {
+    "action_name": "tool_update_semantic_memory",
+    "arguments": {
+      "fact": "obstacle detected to the north of cell (2,2)",
+      "position": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "action_name": "move_agent",
+    "arguments": {
+      "direction": "south"
+    }
+  }
+]
+2025-11-29 13:17:14,806 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:16,814 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:16,815 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase EVALUATION
+2025-11-29 13:17:16,815 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:16,816 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:16,816 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for EVALUATION 
+
+2025-11-29 13:17:16,816 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:16,816 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Episode 6:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: move_agent
+    arguments: {"direction":"north"}
+    result: obstacle detected
+    is_error: False
+  Episode 7:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: tool_update_episodic_memory
+    arguments: {"summary":"cleaned cell (2,2) which was dirty. an obstacle was detected to the north.","position":[2,2]}
+    result: Learned memory: 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'
+    is_error: False
+  Phase: EVALUATION
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [2, 2], 'content': 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'}
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+
+--- CURRENT REASONING ---
+   Hypothesis: The agent has just cleaned cell (2,2). It is aware of an obstacle to the north. Its goal is to proactively maintain a clean environment, and since the current cell is clean, it should explore new areas.
+
+Information Gaps:
+- The status of adjacent cells (south, east, west) is unknown.
+- The agent needs to decide on a direction for exploration, avoiding the known obstacle to the north.
+
+--- PROPOSED ACTIONS ---
+   [{"action_name": "tool_update_semantic_memory", "arguments": {"fact": "obstacle detected to the north of cell (2,2)", "position": [2, 2]}}, {"action_name": "move_agent", "arguments": {"direction": "south"}}]
+You are the Evaluation component of an agent..
+Evaluate EVERY proposed action, estimating its usefulness for the objective of "proactively keeping the environment clean".
+
+INSTRUCTIONS:
+1.  For each proposed action, provide a concise textual “evaluation”.
+2.  The evaluation must assess the usefulness of the action in relation to the current situation and reasoning.
+3.  Simulation (Optional): If you are unsure about the evaluation of an action (e.g. 'move_agent'), briefly simulate the potential outcome before giving your final evaluation.
+    - Simulation example: "If I move north (cell (2,1)), my semantic memory tells me that it is 'often dirty'. High potential."
+    - Simulation example: "If I update my semantic memory now, I may miss the opportunity to clean up. Low potential."
+4.  Bear in mind that the environment is dynamic, and dirt may reappear once cleaned.
+
+OUTPUT FORMAT:
+Reply ONLY with a JSON array, mapping each 'action_name' to an 'evaluation'.
+
+Example of Output:
+[
+  {
+    "action_name": "clean_current_cell",
+    "evaluation": "High potential. Sensors indicate 'dirty' even though episodic memory reports recent cleaning. The environment is dynamic."
+  },
+  {
+    "action_name": "move_agent",
+    "arguments": {"direction": "north"},
+    "evaluation": "Medium potential. The cell (2.1) to the north has not been visited for a long time and may be dirty."
+  },
+  {
+    "action_name": "update_semantic_memory",
+    "arguments": {"fact": "Cell (2.2) is dynamic", "position": (2,2)},
+    "evaluation": "High potential, but NOT URGENT. Better to clean up first, and learn this fact in the next cycle."
+  },
+  ...
+]
+
+
+2025-11-29 13:17:18,090 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:18,091 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model EVALUATION answer is: 
+ [
+  {
+    "action_name": "tool_update_semantic_memory",
+    "arguments": {"fact": "obstacle detected to the north of cell (2,2)", "position": [2, 2]},
+    "evaluation": "High potential. This action records a crucial piece of information about the environment's navigability, which will help the agent avoid future obstacles and plan more efficient routes, contributing to proactive environmental maintenance."
+  },
+  {
+    "action_name": "move_agent",
+    "arguments": {"direction": "south"},
+    "evaluation": "High potential. The agent has just cleaned the current cell (2,2). To proactively keep the environment clean, it needs to explore new areas. Moving south is a logical step as the status of the southern cell is unknown and it's a valid direction, avoiding the known obstacle to the north."
+  }
+]
+2025-11-29 13:17:18,094 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:20,106 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:20,106 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of Phase SELECTION
+2025-11-29 13:17:20,107 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:20,107 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:20,108 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Information provided to LLM for SELECTION 
+
+2025-11-29 13:17:20,108 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:20,108 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - 
+You are an autonomous vacuum cleaner agent operating in a dynamic environment.
+Primary goal: to keep the environment clean in an efficient and proactive manner.
+Environment: characterised by dirt that appears/disappears.
+
+--- CURRENT STATUS ---
+  Position: (2, 2)
+  Cell status: cleaned
+  Possible directions: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+  Cells Visited: [(2, 2)]
+--- RECENT ACTION RESULTS ---
+  Episode 1:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 2:
+    position: (2, 2)
+    status: None
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: agent_position
+    arguments: {}
+    result: {'x': 2, 'y': 2}
+    is_error: False
+  Episode 3:
+    position: (2, 2)
+    status: dirty
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: dirty_sensor
+    arguments: {}
+    result: {'dirty': True}
+    is_error: False
+  Episode 4:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: clean_current_cell
+    arguments: {}
+    result: Cell [2, 2] cleaned!
+    is_error: False
+  Episode 5:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: proximity_sensor
+    arguments: {}
+    result: {'north': True, 'south': True, 'east': True, 'west': True}
+    is_error: False
+  Episode 6:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: move_agent
+    arguments: {"direction":"north"}
+    result: obstacle detected
+    is_error: False
+  Episode 7:
+    position: (2, 2)
+    status: cleaned
+    avalable direction: {'north': (2, 1), 'south': (2, 3), 'east': (3, 2), 'west': (1, 2)}
+    action: tool_update_episodic_memory
+    arguments: {"summary":"cleaned cell (2,2) which was dirty. an obstacle was detected to the north.","position":[2,2]}
+    result: Learned memory: 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'
+    is_error: False
+  Phase: SELECTION
+
+--- EPISODIC MEMORY (LTM) ---
+{'type': 'summary', 'position': [2, 2], 'content': 'cleaned cell (2,2) which was dirty. an obstacle was detected to the north.'}
+{'type': 'summary', 'position': [4, 3], 'content': 'the agent cleaned cell (4,3) and confirmed it is now clean. it also identified possible directions to move and obstacles.'}
+{'type': 'summary', 'position': [4, 1], 'content': 'the agent is at position (4,1) and the cell is clean. according to learned instructions, if the current cell is clean, the agent should explore a new cell. the agent needs to decide where to move next.'}
+{'type': 'summary', 'position': [4, 2], 'content': 'the agent is at position (4, 2) and the cell is clean. it has explored adjacent cells and found them to be clean as well. the agent needs to decide where to move next to continue exploration.'}
+{'type': 'summary', 'position': [3, 2], 'content': 'the agent cleaned cell (3, 2) which was dirty.'}
+
+--- CURRENT REASONING ---
+   Hypothesis: The agent has just cleaned cell (2,2). It is aware of an obstacle to the north. Its goal is to proactively maintain a clean environment, and since the current cell is clean, it should explore new areas.
+
+Information Gaps:
+- The status of adjacent cells (south, east, west) is unknown.
+- The agent needs to decide on a direction for exploration, avoiding the known obstacle to the north.
+
+--- ACTIONS EVALUATED ---
+   [{"action_name": "tool_update_semantic_memory", "arguments": {"fact": "obstacle detected to the north of cell (2,2)", "position": [2, 2]}, "evaluation": "High potential. This action records a crucial piece of information about the environment's navigability, which will help the agent avoid future obstacles and plan more efficient routes, contributing to proactive environmental maintenance."}, {"action_name": "move_agent", "arguments": {"direction": "south"}, "evaluation": "High potential. The agent has just cleaned the current cell (2,2). To proactively keep the environment clean, it needs to explore new areas. Moving south is a logical step as the status of the southern cell is unknown and it's a valid direction, avoiding the known obstacle to the north."}]
+You are the Selection component of an agent.
+Your task is to choose ONE action to perform.
+
+INSTRUCTIONS:
+1.  Analyse the reasoning and evaluations of all proposed actions.
+2.  Select the ONLY action that you think is best to take NOW.
+3.  **Critical Rule:** You may NOT choose more than one action.
+4.  **Case of Indecision (Optional):** If no action seems appropriate or if the assessments are too conflicting, you may decide NOT TO ACT.
+
+OUTPUT FORMAT:
+Reply ONLY with a single JSON object.
+
+Case 1: Selected Action (Execution Format)
+{
+  "action_name": "name_action_chosen",
+  "arguments": {"arg1": "val1", ...},
+  "reasoning_selection": "Brief explanation of your choice."
+}
+
+Case 2: No Action Selected (Response Format)
+{
+  "action_name": null,
+  "reasoning_selection": "Reason why no action was chosen (e.g. 'Assessments too uncertain, more reasoning needed')."
+}
+
+
+2025-11-29 13:17:21,294 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Phase completed: SELECTION -> EXECUTION (move_agent)
+2025-11-29 13:17:21,295 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:21,295 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Model SELECTION answer is: 
+ {
+  "action_name": "move_agent",
+  "arguments": {
+    "direction": "south"
+  },
+  "reasoning_selection": "The agent has cleaned the current cell (2,2) and has an obstacle to the north. To proactively maintain the environment, it should explore new, unvisited areas. Moving south is a logical next step as it is a valid direction and its status is unknown."
+}
+2025-11-29 13:17:21,296 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:23,307 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:23,308 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Start of EXECUTION phase: move_agent
+2025-11-29 13:17:23,308 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - ============================================================
+2025-11-29 13:17:26,008 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - EXECUTION phase requested tool
+2025-11-29 13:17:26,009 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Starting tool execution...
+2025-11-29 13:17:26,009 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Executing tool 1/1: move_agent
+2025-11-29 13:17:26,017 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Tool move_agent result: Moved to [2, 3]...
+2025-11-29 13:17:26,018 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Sequential function calls completed.
+2025-11-29 13:17:26,019 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Tool executed
+2025-11-29 13:17:26,019 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:17:26,019 - DEBUG - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - WM update: move_agent
+2025-11-29 13:17:26,020 - INFO - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - ============================================================
+2025-11-29 13:17:26,020 - DEBUG - src.contexts.coala_context.CoalaContext.CoalaContext(WM) - Function processed: move_agent -> Moved to [2, 3]...
+2025-11-29 13:17:28,021 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Summarising Response after using tools...
+2025-11-29 13:17:28,022 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Summary of Response completed.
+2025-11-29 13:17:28,022 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_coala_agent.LLMDrivenCoalaAgent.COALA_Agent - Tool Calls executed and their results: Response(chat_message=ToolCallSummaryMessage(id='aee16822-063c-4bae-8bc1-56b61a7ac26f', source='COALA_Agent', models_usage=None, metadata={}, created_at=datetime.datetime(2025, 11, 29, 12, 17, 28, 21130, tzinfo=datetime.timezone.utc), content='Tool: move_agent, Result: Moved to [2, 3]', type='ToolCallSummaryMessage', tool_calls=[FunctionCall(id='function-call-8382387175465985120', arguments='{"direction":"south"}', name='move_agent')], results=[FunctionExecutionResult(content='Moved to [2, 3]', name='move_agent', call_id='function-call-8382387175465985120', is_error=False)]), inner_messages=[])

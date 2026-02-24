@@ -1,0 +1,25 @@
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/*.pyc
+**/autogen_env/
+**/venv/
+**/env/
+**/.vscode/
+
+# Node/React
+**/node_modules/
+**/build/
+**/dist/
+
+# Environment
+**/.env
+**/.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+!case_study/**/*.log

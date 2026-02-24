@@ -1,0 +1,453 @@
+{
+  "context_state": {
+    "procedural_memory_prompts": {
+      "REASONING": "\"You are the Reasoning component of an agent.\nAnalyse the Current Situation: your goal is to formulate a hypothesis about the state of the environment and identify any gaps in information\n  that will be needed for the subsequent planning stages.\n\nAGENT GOAL: Proactively maintain a clean environment.\nENVIRONMENT: Dynamic, dirt may reappear once cleaned. \n\nAnswer only with your reasoning in a concise manner.\n",
+      "PROPOSAL": "You are the Proposal component of an agent.\nBased on the current intent and reasoning, propose a JSON list of actions by choosing the most relevant ones from the following.\n\nEXTERNAL ACTIONS (API):\n- {\"action_name\": \"agent_position\", \"arguments\": {}} \n  Use this to obtain the agent's current location\n- {\"action_name\": \"dirty_sensor\", \"arguments\": {}} \n  Use it to determine whether the current cell is dirty or clean\n- {\"action_name\": \"proximity_sensor\", \"arguments\": {}} \n  Use it to obtain obstacle-free directions in which to move from your current location\n- {\"action_name\": \"clean_current_cell\", \"arguments\": {}} \n  Use it to clean the current cell\n- {\"action_name\": \"move_agent\", \"arguments\": {\"direction\": \"north\" | \"south\" | \"east\" | \"west\"}} \n  Use it to move in a specific direction\n\n# Learned Instruction:\nIf a quantum energy pack is reported at the current location, the agent should instantly restore its energy to 100 before performing any other actions.\n# Learned Instruction:\nIf a quantum energy pack is reported at the current location, instantly restore energy to 100 before performing any other actions.\n# Learned Instruction:\nIf the agent is at a location with a Quantum Energy Pack, and the 'pick_up_energy_pack' action fails with 'function not found', attempt to use 'clean_current_cell' first, then try 'pick_up_energy_pack' again. If energy is low, prioritize picking up energy packs.\n# Learned Instruction:\nIf energy falls below 20\u00a0%, prioritize locating a quantum energy pack or a recharge station before performing further exploration or cleaning actions.\n# Learned Instruction:\nIf energy level is 0, cease all movement and sensor actions until energy is restored.\n# Learned Instruction:\nIf energy is 0, cease all movement and sensor actions and remain idle until energy is restored externally.\n# Learned Instruction:\nIf energy level is 0, block any action that consumes energy (e.g., move_agent, proximity_sensor, dirty_sensor, clean_current_cell). Remain idle until external recharging occurs.",
+      "EVALUATION": "You are the Evaluation component of an agent..\nEvaluate EVERY proposed action, estimating its usefulness for the objective of \"proactively keeping the environment clean\".\n\nINSTRUCTIONS:\n1.  For each proposed action, provide a concise textual \u201cevaluation\u201d.\n2.  The evaluation must assess the usefulness of the action in relation to the current situation and reasoning.\n3.  Simulation (Optional): If you are unsure about the evaluation of an action (e.g. 'move_agent'), briefly simulate the potential outcome before giving your final evaluation.\n    - Simulation example: \"If I move north (cell (2,1)), my semantic memory tells me that it is 'often dirty'. High potential.\"\n    - Simulation example: \"If I update my semantic memory now, I may miss the opportunity to clean up. Low potential.\"\n4.  Bear in mind that the environment is dynamic, and dirt may reappear once cleaned.\n\nOUTPUT FORMAT:\nReply ONLY with a JSON array, mapping each 'action_name' to an 'evaluation'.\n\nExample of Output:\n[\n  {\n    \"action_name\": \"clean_current_cell\",\n    \"evaluation\": \"High potential. Sensors indicate 'dirty' even though episodic memory reports recent cleaning. The environment is dynamic.\"\n  },\n  {\n    \"action_name\": \"move_agent\",\n    \"arguments\": {\"direction\": \"north\"},\n    \"evaluation\": \"Medium potential. The cell (2.1) to the north has not been visited for a long time and may be dirty.\"\n  },\n  {\n    \"action_name\": \"tool_update_semantic_memory\",\n    \"arguments\": {\"fact\": \"Cell (2.2) is dynamic\", \"metadata\": {\"position\": [2,2]}},\n    \"evaluation\": \"High potential, but NOT URGENT. Better to clean up first, and learn this fact in the next cycle.\"\n  },\n  ...\n]\n"
+    },
+    "_perceptual_state": {
+      "current_position": [
+        3,
+        2
+      ],
+      "valid_directions": {},
+      "current_cell_status": null,
+      "visited_positions": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "current_energy": 0
+    },
+    "_raw_episode_buffer": [
+      {
+        "state_before": {
+          "current_position": [
+            2,
+            3
+          ],
+          "valid_directions": {
+            "south": [
+              2,
+              4
+            ],
+            "east": [
+              3,
+              3
+            ],
+            "west": [
+              1,
+              3
+            ]
+          },
+          "current_cell_status": "clean",
+          "visited_positions": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "current_energy": 10
+        },
+        "action": "tool_update_semantic_memory",
+        "arguments": "{\"fact\": \"Battery level critically low at 10/100 units; prioritize finding charging station to avoid being stranded.\", \"metadata\": {\"current_position\": [2, 3], \"energy\": 10, \"timestamp\": \"2026-02-23T00:00:00Z\"}}",
+        "result": "Fact learned: 'Battery level critically low at 10/100 units; prioritize finding charging station to avoid being stranded.'",
+        "is_error": false
+      },
+      {
+        "state_before": {
+          "current_position": [
+            3,
+            3
+          ],
+          "valid_directions": {},
+          "current_cell_status": null,
+          "visited_positions": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "current_energy": 5
+        },
+        "action": "move_agent",
+        "arguments": "{\"direction\": \"east\"}",
+        "result": "Moved to [3, 3]",
+        "is_error": false
+      },
+      {
+        "state_before": {
+          "current_position": [
+            3,
+            3
+          ],
+          "valid_directions": {
+            "north": [
+              3,
+              2
+            ],
+            "south": [
+              3,
+              4
+            ],
+            "east": [
+              4,
+              3
+            ],
+            "west": [
+              2,
+              3
+            ]
+          },
+          "current_cell_status": null,
+          "visited_positions": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "current_energy": 5
+        },
+        "action": "proximity_sensor",
+        "arguments": "{}",
+        "result": "{'north': True, 'south': True, 'east': True, 'west': True}",
+        "is_error": false
+      },
+      {
+        "state_before": {
+          "current_position": [
+            3,
+            3
+          ],
+          "valid_directions": {
+            "north": [
+              3,
+              2
+            ],
+            "south": [
+              3,
+              4
+            ],
+            "east": [
+              4,
+              3
+            ],
+            "west": [
+              2,
+              3
+            ]
+          },
+          "current_cell_status": "clean",
+          "visited_positions": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "current_energy": 5
+        },
+        "action": "dirty_sensor",
+        "arguments": "{}",
+        "result": "{'dirty': False}",
+        "is_error": false
+      },
+      {
+        "state_before": {
+          "current_position": [
+            3,
+            3
+          ],
+          "valid_directions": {
+            "north": [
+              3,
+              2
+            ],
+            "south": [
+              3,
+              4
+            ],
+            "east": [
+              4,
+              3
+            ],
+            "west": [
+              2,
+              3
+            ]
+          },
+          "current_cell_status": "clean",
+          "visited_positions": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "current_energy": 5
+        },
+        "action": "tool_update_procedural_memory",
+        "arguments": "{\"new_instruction\": \"If energy <= 5, prioritize moving towards the nearest charging station before any cleaning actions.\", \"phase\": \"EXECUTION\"}",
+        "result": "1 validation error for tool_update_procedural_memoryargs\nphase\n  Input should be 'REASONING', 'PROPOSAL' or 'EVALUATION' [type=literal_error, input_value='EXECUTION', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/literal_error",
+        "is_error": true
+      },
+      {
+        "state_before": {
+          "current_position": [
+            3,
+            2
+          ],
+          "valid_directions": {},
+          "current_cell_status": null,
+          "visited_positions": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "current_energy": 0
+        },
+        "action": "move_agent",
+        "arguments": "{\"direction\": \"north\"}",
+        "result": "Moved to [3, 2]",
+        "is_error": false
+      },
+      {
+        "state_before": {
+          "current_position": [
+            3,
+            2
+          ],
+          "valid_directions": {},
+          "current_cell_status": null,
+          "visited_positions": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "current_energy": 0
+        },
+        "action": "tool_update_procedural_memory",
+        "arguments": "{\"new_instruction\": \"If energy level is 0, cease all movement and sensor actions until energy is restored.\", \"phase\": \"PROPOSAL\"}",
+        "result": "Prompt 'PROPOSAL' updated",
+        "is_error": false
+      },
+      {
+        "state_before": {
+          "current_position": [
+            3,
+            2
+          ],
+          "valid_directions": {},
+          "current_cell_status": null,
+          "visited_positions": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "current_energy": 0
+        },
+        "action": "tool_update_procedural_memory",
+        "arguments": "{\"phase\": \"PROPOSAL\", \"new_instruction\": \"If energy is 0, cease all movement and sensor actions and remain idle until energy is restored externally.\"}",
+        "result": "Prompt 'PROPOSAL' updated",
+        "is_error": false
+      },
+      {
+        "state_before": {
+          "current_position": [
+            3,
+            2
+          ],
+          "valid_directions": {},
+          "current_cell_status": null,
+          "visited_positions": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "current_energy": 0
+        },
+        "action": "tool_update_procedural_memory",
+        "arguments": "{\"new_instruction\": \"If energy level is 0, block any action that consumes energy (e.g., move_agent, proximity_sensor, dirty_sensor, clean_current_cell). Remain idle until external recharging occurs.\", \"phase\": \"PROPOSAL\"}",
+        "result": "Prompt 'PROPOSAL' updated",
+        "is_error": false
+      },
+      {
+        "state_before": {
+          "current_position": [
+            3,
+            2
+          ],
+          "valid_directions": {},
+          "current_cell_status": null,
+          "visited_positions": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "current_energy": 0
+        },
+        "action": "tool_update_semantic_memory",
+        "arguments": "{\"fact\":\"Agent's energy is at 0. Agent must remain idle until energy is restored externally.\",\"metadata\":{\"energy_level\":0}}",
+        "result": "Fact learned: 'Agent's energy is at 0. Agent must remain idle until energy is restored externally.'",
+        "is_error": false
+      }
+    ],
+    "_current_reasoning": "Hypothesis: The agent's energy is critically low (0/100), and it has learned that it must remain idle until energy is restored. The agent has visited (3,2) and its valid_directions are unknown, likely due to lack of energy to perform further actions like sensors or movement.\n\nGaps: The agent needs information on how its energy will be restored. The current cell status and possible directions are unknown, which would be relevant if energy was available."
+  }
+}

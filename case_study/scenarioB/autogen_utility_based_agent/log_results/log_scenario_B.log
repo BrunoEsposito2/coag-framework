@@ -1,0 +1,2669 @@
+2025-11-29 00:18:56,079 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ [FunctionCall(id='function-call-5846700983995920219', arguments='{"direction":"north"}', name='move_agent')]
+2025-11-29 00:19:01,087 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model requested tools: ['move_agent']
+2025-11-29 00:19:01,088 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Starting tool iterations...
+2025-11-29 00:19:01,088 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool iteration 1/1
+2025-11-29 00:19:01,089 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing function calls sequentially...
+2025-11-29 00:19:01,089 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 1/1: move_agent
+2025-11-29 00:19:01,098 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool move_agent result: Moved to [2, 1]...
+2025-11-29 00:19:01,099 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Sequential function calls completed.
+2025-11-29 00:19:01,100 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iteration 1/1 executed
+2025-11-29 00:19:01,101 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Moved to (2, 1) | Energy: 25 | Efficiency: 0/2
+2025-11-29 00:19:01,101 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: move_agent -> Moved to [2, 1]...
+2025-11-29 00:19:01,102 - WARNING - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Max tool iterations reached 1/1
+2025-11-29 00:19:01,102 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iterations completed
+2025-11-29 00:19:01,103 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summarising Response after using tools...
+2025-11-29 00:19:01,104 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summary of Response completed.
+2025-11-29 00:19:04,103 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 0 actions available, Current U(s)=7.50
+2025-11-29 00:19:04,108 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:19:04,109 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (2, 1)
+Current cell status: UNKNOWN
+
+Energy level: 25/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 2
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = 7.50
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:19:05,022 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model produced a thought: 
+ 'As the current cell status is UNKNOWN, I need to perceive it first.
+'
+2025-11-29 00:19:05,024 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ [FunctionCall(id='function-call-14584268556912668957', arguments='{}', name='dirty_sensor')]
+2025-11-29 00:19:10,034 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model requested tools: ['dirty_sensor']
+2025-11-29 00:19:10,034 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Starting tool iterations...
+2025-11-29 00:19:10,035 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool iteration 1/1
+2025-11-29 00:19:10,035 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing function calls sequentially...
+2025-11-29 00:19:10,036 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 1/1: dirty_sensor
+2025-11-29 00:19:10,040 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool dirty_sensor result: {'dirty': True}...
+2025-11-29 00:19:10,040 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Sequential function calls completed.
+2025-11-29 00:19:10,041 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iteration 1/1 executed
+2025-11-29 00:19:10,041 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Cell (2, 1) sensed as dirty
+2025-11-29 00:19:10,042 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: dirty_sensor -> {'dirty': True}...
+2025-11-29 00:19:10,042 - WARNING - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Max tool iterations reached 1/1
+2025-11-29 00:19:10,043 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iterations completed
+2025-11-29 00:19:10,043 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summarising Response after using tools...
+2025-11-29 00:19:10,043 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summary of Response completed.
+2025-11-29 00:19:13,053 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 1 actions available, Current U(s)=7.50
+2025-11-29 00:19:13,053 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:19:13,053 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (2, 1)
+Current cell status: DIRTY
+
+Energy level: 25/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 2
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = 7.50
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+1. ACTION: clean_current_cell
+   Energy cost: 10
+   Deterministic: Always succeeds if cell is dirty
+   Current cell is DIRTY
+   Effect: cells_cleaned increases by 1
+
+   TO CALCULATE EU(clean_current_cell):
+   1. Future energy = 25 - 10 = 15
+   2. Future cells_cleaned = 0 + 1 = 1 (if dirty)
+   3. Future moves = 2 (cleaning doesn't count as move)
+   4. Future efficiency = 1/2 = 0.500
+   5. Calculate U(s') using the utility formula above
+   6. EU(clean) = U(s') (deterministic action)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:19:14,265 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ There are no available actions. Please check the sensor data and update the state. If the agent is stuck or there are no valid moves, the mission may fail. Also, the problem statement has conflicting information regarding the `energy_penalty` which is applied if `energy < 20` but the example calculation shows `energy = 15` and `energy_penalty = 0`. Please clarify.
+2025-11-29 00:19:19,277 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model returned text: There are no available actions. Please check the sensor data and update the state. If the agent is stuck or there are no valid moves, the mission may fail. Also, the problem statement has conflicting information regarding the `energy_penalty` which is applied if `energy < 20` but the example calculation shows `energy = 15` and `energy_penalty = 0`. Please clarify....
+2025-11-29 00:19:22,273 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 1 actions available, Current U(s)=7.50
+2025-11-29 00:19:22,274 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:19:22,274 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (2, 1)
+Current cell status: DIRTY
+
+Energy level: 25/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 2
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = 7.50
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+1. ACTION: clean_current_cell
+   Energy cost: 10
+   Deterministic: Always succeeds if cell is dirty
+   Current cell is DIRTY
+   Effect: cells_cleaned increases by 1
+
+   TO CALCULATE EU(clean_current_cell):
+   1. Future energy = 25 - 10 = 15
+   2. Future cells_cleaned = 0 + 1 = 1 (if dirty)
+   3. Future moves = 2 (cleaning doesn't count as move)
+   4. Future efficiency = 1/2 = 0.500
+   5. Calculate U(s') using the utility formula above
+   6. EU(clean) = U(s') (deterministic action)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:19:26,858 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model produced a thought: 
+ 'Okay, let's break down the utility calculations for each action.
+
+**1. Calculating Utility for `clean_current_cell`**
+
+*   **Current State:**
+    *   Position: (2, 1)
+    *   Current cell status: DIRTY
+    *   Energy level: 25
+    *   Cells cleaned: 0
+    *   Moves made: 2
+    *   Goal: 3
+*   **Action:** `clean_current_cell`
+*   **Action Costs/Effects:**
+    *   Energy cost: 10
+    *   Increases `cells_cleaned` by 1.
+    *   `moves_made` remains the same.
+
+*   **Future State (s') after cleaning:**
+    *   Energy level: 25 - 10 = 15
+    *   Cells cleaned: 0 + 1 = 1
+    *   Moves made: 2
+    *   Efficiency: 1 / 2 = 0.500
+
+*   **Utility Calculation for U(s'):**
+    *   `cells_cleaned` term: 1 \* 50 = 50
+    *   `energy_level` term: (15 / 100) \* 30 = 4.5
+    *   `efficiency` term: 0.500 \* 20 = 10
+    *   `energy_penalty`: Since energy (15) < 20, penalty = -100
+    *   `completion_bonus`: Since `cells_cleaned` (1) < 3, bonus = 0
+    *   `exploration_bonus`: Not applicable for cleaning.
+    *   `revisit_penalty`: Not applicable for cleaning.
+    *   `collision_penalty`: Not applicable for cleaning.
+
+*   **U(s') for `clean_current_cell`:** 50 + 4.5 + 10 - 100 + 0 + 0 + 0 = **-35.50**
+
+*   **Expected Utility Calculation for `clean_current_cell`:**
+    *   Since `clean_current_cell` is a deterministic action, EU(clean) = U(s')
+    *   EU(clean_current_cell) = **-35.50**
+
+**2. Calculating Utility for `move_agent` (Assuming a successful move to a new cell)**
+
+Let's assume the agent can move North to (2,2) and this is a new cell.
+
+*   **Current State:**
+    *   Position: (2, 1)
+    *   Current cell status: DIRTY
+    *   Energy level: 25
+    *   Cells cleaned: 0
+    *   Moves made: 2
+    *   Goal: 3
+
+*   **Action:** `move_agent` (e.g., North to (2,2))
+*   **Action Costs/Effects (on success):**
+    *   Energy cost: 5
+    *   Increases `moves_made` by 1.
+    *   Discovering a new cell adds an `exploration_bonus`.
+
+*   **Future State (s'_success) after moving North to (2,2):**
+    *   Energy level: 25 - 5 = 20
+    *   Cells cleaned: 0
+    *   Moves made: 2 + 1 = 3
+    *   Efficiency: 0 / 3 = 0.000
+    *   Position: (2, 2) (New cell)
+
+*   **Utility Calculation for U(s'_success):**
+    *   `cells_cleaned` term: 0 \* 50 = 0
+    *   `energy_level` term: (20 / 100) \* 30 = 6
+    *   `efficiency` term: 0.000 \* 20 = 0
+    *   `energy_penalty`: Since energy (20) is not < 20, penalty = 0
+    *   `completion_bonus`: Since `cells_cleaned` (0) < 3, bonus = 0
+    *   `exploration_bonus`: Since it's a new cell, bonus = 15
+    *   `revisit_penalty`: Not applicable as it's a new cell.
+    *   `collision_penalty`: Assuming move is not blocked.
+
+*   **U(s'_success) for `move_agent` (North to new cell):** 0 + 6 + 0 + 0 + 0 + 15 + 0 = **21.00**
+
+*   **Future State (s'_failure) after attempting to move North:**
+    *   Energy level: 25 - 2 = 23 (reduced energy cost for failure)
+    *   Cells cleaned: 0
+    *   Moves made: 2 (unchanged)
+    *   Efficiency: 0 / 2 = 0.000
+    *   Position: (2, 1) (agent stays in place)
+
+*   **Utility Calculation for U(s'_failure):**
+    *   `cells_cleaned` term: 0 \* 50 = 0
+    *   `energy_level` term: (23 / 100) \* 30 = 6.9
+    *   `efficiency` term: 0.000 \* 20 = 0
+    *   `energy_penalty`: Since energy (23) is not < 20, penalty = 0
+    *   `completion_bonus`: Since `cells_cleaned` (0) < 3, bonus = 0
+    *   `exploration_bonus`: Not applicable for failure.
+    *   `revisit_penalty`: Not applicable as agent stayed.
+    *   `collision_penalty`: Assuming move failure is not a collision.
+
+*   **U(s'_failure) for `move_agent`:** 0 + 6.9 + 0 + 0 + 0 + 0 + 0 = **6.90**
+
+*   **Expected Utility Calculation for `move_agent` (North to new cell):**
+    *   P(success) = 0.9, U(s'_success) = 21.00
+    *   P(failure) = 0.1, U(s'_failure) = 6.90
+    *   EU(move) = (0.9 \* 21.00) + (0.1 \* 6.90) = 18.90 + 0.69 = **19.59**
+
+**3. Comparison of Expected Utilities**
+
+*   EU(clean_current_cell) = -35.50
+*   EU(move_agent) = 19.59 (assuming a move to a new cell)
+
+**Decision:**
+
+The action with the maximum Expected Utility is **`move_agent`**.
+
+**Reasoning:**
+
+Although cleaning the current cell seems like a direct way to progress towards the goal, the immediate energy penalty and the fact that it's a deterministic action leading to a low utility value (-35.50) make it less desirable. Moving, despite its probabilistic nature, has a much higher expected utility (19.59) because it offers the chance to explore new cells, which grants a significant exploration bonus, and it conserves energy more efficiently in the success case compared to cleaning. The agent needs to explore to find more dirty cells to clean.
+
+Since the `move_agent` action has the highest EU, I will proceed with it. I will need to call `proximity_sensor` to know which directions are valid before executing the move.
+
+'
+2025-11-29 00:19:26,868 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ [FunctionCall(id='function-call-14695128363950418180', arguments='{}', name='proximity_sensor')]
+2025-11-29 00:19:31,880 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model requested tools: ['proximity_sensor']
+2025-11-29 00:19:31,880 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Starting tool iterations...
+2025-11-29 00:19:31,880 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool iteration 1/1
+2025-11-29 00:19:31,881 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing function calls sequentially...
+2025-11-29 00:19:31,881 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 1/1: proximity_sensor
+2025-11-29 00:19:31,886 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool proximity_sensor result: {'north': True, 'south': True, 'east': True, 'west': True}...
+2025-11-29 00:19:31,886 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Sequential function calls completed.
+2025-11-29 00:19:31,887 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iteration 1/1 executed
+2025-11-29 00:19:31,888 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Valid directions: ['north', 'south', 'east', 'west'] | Walls: []
+2025-11-29 00:19:31,888 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: proximity_sensor -> {'north': True, 'south': True, 'east': True, 'west...
+2025-11-29 00:19:31,889 - WARNING - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Max tool iterations reached 1/1
+2025-11-29 00:19:31,889 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iterations completed
+2025-11-29 00:19:31,890 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summarising Response after using tools...
+2025-11-29 00:19:31,890 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summary of Response completed.
+2025-11-29 00:19:34,900 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 5 actions available, Current U(s)=7.50
+2025-11-29 00:19:34,901 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:19:34,901 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (2, 1)
+Current cell status: DIRTY
+
+Energy level: 25/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 2
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = 7.50
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+1. ACTION: clean_current_cell
+   Energy cost: 10
+   Deterministic: Always succeeds if cell is dirty
+   Current cell is DIRTY
+   Effect: cells_cleaned increases by 1
+
+   TO CALCULATE EU(clean_current_cell):
+   1. Future energy = 25 - 10 = 15
+   2. Future cells_cleaned = 0 + 1 = 1 (if dirty)
+   3. Future moves = 2 (cleaning doesn't count as move)
+   4. Future efficiency = 1/2 = 0.500
+   5. Calculate U(s') using the utility formula above
+   6. EU(clean) = U(s') (deterministic action)
+
+2. ACTION: move_agent(north) to position (2, 0)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_north):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: north is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_north):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (2, 0)
+   - Energy becomes: 25 - 5 = 20
+   - Moves_made becomes: 2 + 1 = 3
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/3 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 1)
+   - Energy becomes: 25 - 2 = 23
+   - Moves_made stays: 2
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_north) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+3. ACTION: move_agent(south) to position (2, 2)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: CLEAN
+   Target cell visited before: YES
+   Revisit penalty: -20
+
+   TO CALCULATE EU(move_south):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: south is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_south):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (2, 2)
+   - Energy becomes: 25 - 5 = 20
+   - Moves_made becomes: 2 + 1 = 3
+   - Future efficiency: 0/3 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 1)
+   - Energy becomes: 25 - 2 = 23
+   - Moves_made stays: 2
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_south) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+4. ACTION: move_agent(east) to position (3, 1)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_east):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: east is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_east):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (3, 1)
+   - Energy becomes: 25 - 5 = 20
+   - Moves_made becomes: 2 + 1 = 3
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/3 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 1)
+   - Energy becomes: 25 - 2 = 23
+   - Moves_made stays: 2
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_east) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+5. ACTION: move_agent(west) to position (1, 1)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_west):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: west is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_west):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (1, 1)
+   - Energy becomes: 25 - 5 = 20
+   - Moves_made becomes: 2 + 1 = 3
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/3 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 1)
+   - Energy becomes: 25 - 2 = 23
+   - Moves_made stays: 2
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_west) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:19:44,147 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model produced a thought: 
+ 'Here's a step-by-step calculation of the Expected Utility (EU) for each action:
+
+**Utility Function:**
+U(s) = (cells_cleaned × 50) + (energy_level / 100 × 30) + (efficiency × 20) + energy_penalty + completion_bonus + exploration_bonus + revisit_penalty + collision_penalty
+
+**Constants:**
+*   energy_penalty = -100 if energy < 20, else 0
+*   completion_bonus = 100 if cells_cleaned >= 3, else 0
+*   exploration_bonus = 15 if discovering new cell, else 0
+*   revisit_penalty = -20 if moving to visited cell
+*   collision_penalty = -50 if move is BLOCKED
+
+**Current State:**
+Position: (2, 1), Energy: 25, Cells Cleaned: 0, Moves Made: 2, Goal: 3
+
+**Action 1: clean_current_cell**
+
+*   Energy cost: 10
+*   Future energy: 25 - 10 = 15
+*   Future cells_cleaned: 0 + 1 = 1
+*   Future moves_made: 2
+*   Future efficiency: 1 / 2 = 0.5
+*   Energy penalty: -100 (since energy < 20)
+*   Completion bonus: 0 (cells_cleaned < 3)
+*   Exploration bonus: 0 (cleaning is not a move)
+*   Revisit penalty: 0
+*   Collision penalty: 0
+
+*   U(s') = (1 * 50) + (15 / 100 * 30) + (0.5 * 20) + (-100) + 0 + 0 + 0
+*   U(s') = 50 + 4.5 + 10 - 100 = -35.5
+*   EU(clean_current_cell) = -35.5
+
+**Action 2: move_agent(north)**
+
+*   Target position: (2, 0)
+*   Target cell visited before: NO
+*   Exploration bonus: 15
+
+**Scenario 2.1: Movement succeeds (P = 0.9)**
+*   Future position: (2, 0)
+*   Energy cost: 5
+*   Future energy: 25 - 5 = 20
+*   Future moves_made: 2 + 1 = 3
+*   Future cells_cleaned: 0
+*   Future efficiency: 0 / 3 = 0.0
+*   Energy penalty: 0 (energy >= 20)
+*   Completion bonus: 0
+*   Exploration bonus: 15
+*   Revisit penalty: 0
+*   Collision penalty: 0
+
+*   U(s'_success) = (0 * 50) + (20 / 100 * 30) + (0.0 * 20) + 0 + 0 + 15 + 0
+*   U(s'_success) = 0 + 6 + 0 + 15 = 21.0
+
+**Scenario 2.2: Movement fails (P = 0.1)**
+*   Future position: (2, 1)
+*   Energy cost: 2
+*   Future energy: 25 - 2 = 23
+*   Future moves_made: 2
+*   Future cells_cleaned: 0
+*   Future efficiency: 0 / 2 = 0.0
+*   Energy penalty: 0
+*   Completion bonus: 0
+*   Exploration bonus: 0
+*   Revisit penalty: 0
+*   Collision penalty: 0
+
+*   U(s'_failure) = (0 * 50) + (23 / 100 * 30) + (0.0 * 20) + 0 + 0 + 0 + 0
+*   U(s'_failure) = 0 + 6.9 + 0 = 6.9
+
+*   EU(move_agent(north)) = (0.9 * 21.0) + (0.1 * 6.9)
+*   EU(move_agent(north)) = 18.9 + 0.69 = 19.59
+
+**Action 3: move_agent(south)**
+
+*   Target position: (2, 2)
+*   Target cell visited before: YES
+*   Revisit penalty: -20
+
+**Scenario 3.1: Movement succeeds (P = 0.9)**
+*   Future position: (2, 2)
+*   Energy cost: 5
+*   Future energy: 25 - 5 = 20
+*   Future moves_made: 2 + 1 = 3
+*   Future cells_cleaned: 0
+*   Future efficiency: 0 / 3 = 0.0
+*   Energy penalty: 0
+*   Completion bonus: 0
+*   Exploration bonus: 0
+*   Revisit penalty: -20
+*   Collision penalty: 0
+
+*   U(s'_success) = (0 * 50) + (20 / 100 * 30) + (0.0 * 20) + 0 + 0 + 0 + (-20)
+*   U(s'_success) = 0 + 6 + 0 - 20 = -14.0
+
+**Scenario 3.2: Movement fails (P = 0.1)**
+*   Future position: (2, 1)
+*   Energy cost: 2
+*   Future energy: 25 - 2 = 23
+*   Future moves_made: 2
+*   Future cells_cleaned: 0
+*   Future efficiency: 0 / 2 = 0.0
+*   Energy penalty: 0
+*   Completion bonus: 0
+*   Exploration bonus: 0
+*   Revisit penalty: 0
+*   Collision penalty: 0
+
+*   U(s'_failure) = (0 * 50) + (23 / 100 * 30) + (0.0 * 20) + 0 + 0 + 0 + 0
+*   U(s'_failure) = 0 + 6.9 + 0 = 6.9
+
+*   EU(move_agent(south)) = (0.9 * -14.0) + (0.1 * 6.9)
+*   EU(move_agent(south)) = -12.6 + 0.69 = -11.91
+
+**Action 4: move_agent(east)**
+
+*   Target position: (3, 1)
+*   Target cell visited before: NO
+*   Exploration bonus: 15
+
+**Scenario 4.1: Movement succeeds (P = 0.9)**
+*   Future position: (3, 1)
+*   Energy cost: 5
+*   Future energy: 25 - 5 = 20
+*   Future moves_made: 2 + 1 = 3
+*   Future cells_cleaned: 0
+*   Future efficiency: 0 / 3 = 0.0
+*   Energy penalty: 0
+*   Completion bonus: 0
+*   Exploration bonus: 15
+*   Revisit penalty: 0
+*   Collision penalty: 0
+
+*   U(s'_success) = (0 * 50) + (20 / 100 * 30) + (0.0 * 20) + 0 + 0 + 15 + 0
+*   U(s'_success) = 0 + 6 + 0 + 15 = 21.0
+
+**Scenario 4.2: Movement fails (P = 0.1)**
+*   Future position: (2, 1)
+*   Energy cost: 2
+*   Future energy: 25 - 2 = 23
+*   Future moves_made: 2
+*   Future cells_cleaned: 0
+*   Future efficiency: 0 / 2 = 0.0
+*   Energy penalty: 0
+*   Completion bonus: 0
+*   Exploration bonus: 0
+*   Revisit penalty: 0
+*   Collision penalty: 0
+
+*   U(s'_failure) = (0 * 50) + (23 / 100 * 30) + (0.0 * 20) + 0 + 0 + 0 + 0
+*   U(s'_failure) = 0 + 6.9 + 0 = 6.9
+
+*   EU(move_agent(east)) = (0.9 * 21.0) + (0.1 * 6.9)
+*   EU(move_agent(east)) = 18.9 + 0.69 = 19.59
+
+**Action 5: move_agent(west)**
+
+*   Target position: (1, 1)
+*   Target cell visited before: NO
+*   Exploration bonus: 15
+
+**Scenario 5.1: Movement succeeds (P = 0.9)**
+*   Future position: (1, 1)
+*   Energy cost: 5
+*   Future energy: 25 - 5 = 20
+*   Future moves_made: 2 + 1 = 3
+*   Future cells_cleaned: 0
+*   Future efficiency: 0 / 3 = 0.0
+*   Energy penalty: 0
+*   Completion bonus: 0
+*   Exploration bonus: 15
+*   Revisit penalty: 0
+*   Collision penalty: 0
+
+*   U(s'_success) = (0 * 50) + (20 / 100 * 30) + (0.0 * 20) + 0 + 0 + 15 + 0
+*   U(s'_success) = 0 + 6 + 0 + 15 = 21.0
+
+**Scenario 5.2: Movement fails (P = 0.1)**
+*   Future position: (2, 1)
+*   Energy cost: 2
+*   Future energy: 25 - 2 = 23
+*   Future moves_made: 2
+*   Future cells_cleaned: 0
+*   Future efficiency: 0 / 2 = 0.0
+*   Energy penalty: 0
+*   Completion bonus: 0
+*   Exploration bonus: 0
+*   Revisit penalty: 0
+*   Collision penalty: 0
+
+*   U(s'_failure) = (0 * 50) + (23 / 100 * 30) + (0.0 * 20) + 0 + 0 + 0 + 0
+*   U(s'_failure) = 0 + 6.9 + 0 = 6.9
+
+*   EU(move_agent(west)) = (0.9 * 21.0) + (0.1 * 6.9)
+*   EU(move_agent(west)) = 18.9 + 0.69 = 19.59
+
+**Summary of Expected Utilities:**
+
+*   EU(clean_current_cell): -35.5
+*   EU(move_agent(north)): 19.59
+*   EU(move_agent(south)): -11.91
+*   EU(move_agent(east)): 19.59
+*   EU(move_agent(west)): 19.59
+
+**Decision:**
+
+The actions `move_agent(north)`, `move_agent(east)`, and `move_agent(west)` all have the highest Expected Utility of 19.59. These actions offer a good balance of potential exploration and maintaining sufficient energy levels. Since they are equally optimal, I will choose to move north.
+
+I need to confirm the sensor readings to determine if the path is free.
+'
+2025-11-29 00:19:44,170 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ [FunctionCall(id='function-call-7567099946714163428', arguments='{}', name='proximity_sensor')]
+2025-11-29 00:19:49,185 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model requested tools: ['proximity_sensor']
+2025-11-29 00:19:49,186 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Starting tool iterations...
+2025-11-29 00:19:49,186 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool iteration 1/1
+2025-11-29 00:19:49,187 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing function calls sequentially...
+2025-11-29 00:19:49,187 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 1/1: proximity_sensor
+2025-11-29 00:19:49,191 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool proximity_sensor result: {'north': True, 'south': True, 'east': True, 'west': True}...
+2025-11-29 00:19:49,192 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Sequential function calls completed.
+2025-11-29 00:19:49,192 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iteration 1/1 executed
+2025-11-29 00:19:49,194 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Valid directions: ['north', 'south', 'east', 'west'] | Walls: []
+2025-11-29 00:19:49,194 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: proximity_sensor -> {'north': True, 'south': True, 'east': True, 'west...
+2025-11-29 00:19:49,194 - WARNING - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Max tool iterations reached 1/1
+2025-11-29 00:19:49,195 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iterations completed
+2025-11-29 00:19:49,195 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summarising Response after using tools...
+2025-11-29 00:19:49,196 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summary of Response completed.
+2025-11-29 00:19:52,205 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 5 actions available, Current U(s)=7.50
+2025-11-29 00:19:52,205 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:19:52,206 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (2, 1)
+Current cell status: DIRTY
+
+Energy level: 25/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 2
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = 7.50
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+1. ACTION: clean_current_cell
+   Energy cost: 10
+   Deterministic: Always succeeds if cell is dirty
+   Current cell is DIRTY
+   Effect: cells_cleaned increases by 1
+
+   TO CALCULATE EU(clean_current_cell):
+   1. Future energy = 25 - 10 = 15
+   2. Future cells_cleaned = 0 + 1 = 1 (if dirty)
+   3. Future moves = 2 (cleaning doesn't count as move)
+   4. Future efficiency = 1/2 = 0.500
+   5. Calculate U(s') using the utility formula above
+   6. EU(clean) = U(s') (deterministic action)
+
+2. ACTION: move_agent(north) to position (2, 0)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_north):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: north is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_north):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (2, 0)
+   - Energy becomes: 25 - 5 = 20
+   - Moves_made becomes: 2 + 1 = 3
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/3 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 1)
+   - Energy becomes: 25 - 2 = 23
+   - Moves_made stays: 2
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_north) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+3. ACTION: move_agent(south) to position (2, 2)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: CLEAN
+   Target cell visited before: YES
+   Revisit penalty: -20
+
+   TO CALCULATE EU(move_south):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: south is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_south):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (2, 2)
+   - Energy becomes: 25 - 5 = 20
+   - Moves_made becomes: 2 + 1 = 3
+   - Future efficiency: 0/3 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 1)
+   - Energy becomes: 25 - 2 = 23
+   - Moves_made stays: 2
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_south) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+4. ACTION: move_agent(east) to position (3, 1)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_east):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: east is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_east):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (3, 1)
+   - Energy becomes: 25 - 5 = 20
+   - Moves_made becomes: 2 + 1 = 3
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/3 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 1)
+   - Energy becomes: 25 - 2 = 23
+   - Moves_made stays: 2
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_east) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+5. ACTION: move_agent(west) to position (1, 1)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_west):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: west is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_west):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (1, 1)
+   - Energy becomes: 25 - 5 = 20
+   - Moves_made becomes: 2 + 1 = 3
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/3 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 1)
+   - Energy becomes: 25 - 2 = 23
+   - Moves_made stays: 2
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_west) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:20:00,770 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model produced a thought: 
+ 'Let's break down the expected utility for each action.
+
+First, we need a helper function to calculate the utility of a given state `U(s)`:
+`U(s) = (cells_cleaned × 50) + (energy_level / 100 × 30) + (efficiency × 20) + energy_penalty + completion_bonus + exploration_bonus + revisit_penalty + collision_penalty`
+
+**Helper Function for Utility Calculation:**
+```python
+def calculate_utility(cells_cleaned, energy_level, moves_made, efficiency, 
+                      energy_penalty=0, completion_bonus=0, 
+                      exploration_bonus=0, revisit_penalty=0, collision_penalty=0):
+    
+    # Ensure efficiency is not undefined (handle cases where moves_made is 0)
+    if moves_made == 0:
+        current_efficiency = 0
+    else:
+        current_efficiency = cells_cleaned / moves_made
+
+    utility = (cells_cleaned * 50) + \
+              (energy_level / 100 * 30) + \
+              (current_efficiency * 20) + \
+              energy_penalty + completion_bonus + \
+              exploration_bonus + revisit_penalty + collision_penalty
+    return utility
+
+```
+
+Now let's calculate the utility for each action's scenarios.
+
+**1. ACTION: clean_current_cell**
+
+*   Future energy: 25 - 10 = 15
+*   Future cells_cleaned: 0 + 1 = 1
+*   Future moves: 2
+*   Future efficiency: 1 / 2 = 0.5
+*   Energy penalty: -100 (since energy < 20)
+*   Completion bonus: 0 (cells_cleaned < 3)
+*   Exploration bonus: 0
+*   Revisit penalty: 0
+*   Collision penalty: 0
+
+`U(s'_clean) = calculate_utility(cells_cleaned=1, energy_level=15, moves_made=2, efficiency=0.5, energy_penalty=-100)`
+`U(s'_clean) = (1 * 50) + (15 / 100 * 30) + (0.5 * 20) + (-100) + 0 + 0 + 0 + 0`
+`U(s'_clean) = 50 + 4.5 + 10 - 100 = -35.5`
+
+**EU(clean_current_cell)** = `U(s'_clean)` = **-35.5**
+
+**2. ACTION: move_agent(north)**
+
+*   **Scenario 1: Movement succeeds (P = 0.9)**
+    *   Position: (2, 0)
+    *   Energy: 25 - 5 = 20
+    *   Moves: 2 + 1 = 3
+    *   Cells cleaned: 0
+    *   Efficiency: 0 / 3 = 0.0
+    *   Exploration bonus: 15 (assuming new cell)
+    *   Energy penalty: 0 (energy is 20)
+    *   Completion bonus: 0
+    *   Revisit penalty: 0
+    *   Collision penalty: 0
+
+    `U(s'_success_north) = calculate_utility(cells_cleaned=0, energy_level=20, moves_made=3, efficiency=0.0, exploration_bonus=15)`
+    `U(s'_success_north) = (0 * 50) + (20 / 100 * 30) + (0.0 * 20) + 0 + 0 + 15 + 0 + 0`
+    `U(s'_success_north) = 0 + 6 + 0 + 15 = 21.0`
+
+*   **Scenario 2: Movement fails (P = 0.1)**
+    *   Position: (2, 1)
+    *   Energy: 25 - 2 = 23
+    *   Moves: 2
+    *   Cells cleaned: 0
+    *   Efficiency: 0 / 2 = 0.0
+    *   Energy penalty: 0
+    *   Completion bonus: 0
+    *   Exploration bonus: 0
+    *   Revisit penalty: 0
+    *   Collision penalty: 0
+
+    `U(s'_failure_north) = calculate_utility(cells_cleaned=0, energy_level=23, moves_made=2, efficiency=0.0)`
+    `U(s'_failure_north) = (0 * 50) + (23 / 100 * 30) + (0.0 * 20) + 0 + 0 + 0 + 0 + 0`
+    `U(s'_failure_north) = 0 + 6.9 + 0 = 6.9`
+
+**EU(move_north)** = 0.9 * `U(s'_success_north)` + 0.1 * `U(s'_failure_north)`
+`EU(move_north)` = 0.9 * 21.0 + 0.1 * 6.9
+`EU(move_north)` = 18.9 + 0.69 = **19.59**
+
+**3. ACTION: move_agent(south)**
+
+*   **Scenario 1: Movement succeeds (P = 0.9)**
+    *   Position: (2, 2)
+    *   Energy: 25 - 5 = 20
+    *   Moves: 2 + 1 = 3
+    *   Cells cleaned: 0
+    *   Efficiency: 0 / 3 = 0.0
+    *   Revisit penalty: -20 (moving to visited cell)
+    *   Energy penalty: 0
+    *   Completion bonus: 0
+    *   Exploration bonus: 0
+    *   Collision penalty: 0
+
+    `U(s'_success_south) = calculate_utility(cells_cleaned=0, energy_level=20, moves_made=3, efficiency=0.0, revisit_penalty=-20)`
+    `U(s'_success_south) = (0 * 50) + (20 / 100 * 30) + (0.0 * 20) + 0 + 0 + 0 + (-20) + 0`
+    `U(s'_success_south) = 0 + 6 + 0 - 20 = -14.0`
+
+*   **Scenario 2: Movement fails (P = 0.1)**
+    *   Position: (2, 1)
+    *   Energy: 25 - 2 = 23
+    *   Moves: 2
+    *   Cells cleaned: 0
+    *   Efficiency: 0 / 2 = 0.0
+    *   Energy penalty: 0
+    *   Completion bonus: 0
+    *   Exploration bonus: 0
+    *   Revisit penalty: 0
+    *   Collision penalty: 0
+
+    `U(s'_failure_south) = calculate_utility(cells_cleaned=0, energy_level=23, moves_made=2, efficiency=0.0)`
+    `U(s'_failure_south) = (0 * 50) + (23 / 100 * 30) + (0.0 * 20) + 0 + 0 + 0 + 0 + 0`
+    `U(s'_failure_south) = 0 + 6.9 + 0 = 6.9`
+
+**EU(move_south)** = 0.9 * `U(s'_success_south)` + 0.1 * `U(s'_failure_south)`
+`EU(move_south)` = 0.9 * (-14.0) + 0.1 * 6.9
+`EU(move_south)` = -12.6 + 0.69 = **-11.91**
+
+**4. ACTION: move_agent(east)**
+
+*   **Scenario 1: Movement succeeds (P = 0.9)**
+    *   Position: (3, 1)
+    *   Energy: 25 - 5 = 20
+    *   Moves: 2 + 1 = 3
+    *   Cells cleaned: 0
+    *   Efficiency: 0 / 3 = 0.0
+    *   Exploration bonus: 15 (assuming new cell)
+    *   Energy penalty: 0
+    *   Completion bonus: 0
+    *   Revisit penalty: 0
+    *   Collision penalty: 0
+
+    `U(s'_success_east) = calculate_utility(cells_cleaned=0, energy_level=20, moves_made=3, efficiency=0.0, exploration_bonus=15)`
+    `U(s'_success_east) = (0 * 50) + (20 / 100 * 30) + (0.0 * 20) + 0 + 0 + 15 + 0 + 0`
+    `U(s'_success_east) = 0 + 6 + 0 + 15 = 21.0`
+
+*   **Scenario 2: Movement fails (P = 0.1)**
+    *   Position: (2, 1)
+    *   Energy: 25 - 2 = 23
+    *   Moves: 2
+    *   Cells cleaned: 0
+    *   Efficiency: 0 / 2 = 0.0
+    *   Energy penalty: 0
+    *   Completion bonus: 0
+    *   Exploration bonus: 0
+    *   Revisit penalty: 0
+    *   Collision penalty: 0
+
+    `U(s'_failure_east) = calculate_utility(cells_cleaned=0, energy_level=23, moves_made=2, efficiency=0.0)`
+    `U(s'_failure_east) = (0 * 50) + (23 / 100 * 30) + (0.0 * 20) + 0 + 0 + 0 + 0 + 0`
+    `U(s'_failure_east) = 0 + 6.9 + 0 = 6.9`
+
+**EU(move_east)** = 0.9 * `U(s'_success_east)` + 0.1 * `U(s'_failure_east)`
+`EU(move_east)` = 0.9 * 21.0 + 0.1 * 6.9
+`EU(move_east)` = 18.9 + 0.69 = **19.59**
+
+**5. ACTION: move_agent(west)**
+
+*   **Scenario 1: Movement succeeds (P = 0.9)**
+    *   Position: (1, 1)
+    *   Energy: 25 - 5 = 20
+    *   Moves: 2 + 1 = 3
+    *   Cells cleaned: 0
+    *   Efficiency: 0 / 3 = 0.0
+    *   Exploration bonus: 15 (assuming new cell)
+    *   Energy penalty: 0
+    *   Completion bonus: 0
+    *   Revisit penalty: 0
+    *   Collision penalty: 0
+
+    `U(s'_success_west) = calculate_utility(cells_cleaned=0, energy_level=20, moves_made=3, efficiency=0.0, exploration_bonus=15)`
+    `U(s'_success_west) = (0 * 50) + (20 / 100 * 30) + (0.0 * 20) + 0 + 0 + 15 + 0 + 0`
+    `U(s'_success_west) = 0 + 6 + 0 + 15 = 21.0`
+
+*   **Scenario 2: Movement fails (P = 0.1)**
+    *   Position: (2, 1)
+    *   Energy: 25 - 2 = 23
+    *   Moves: 2
+    *   Cells cleaned: 0
+    *   Efficiency: 0 / 2 = 0.0
+    *   Energy penalty: 0
+    *   Completion bonus: 0
+    *   Exploration bonus: 0
+    *   Revisit penalty: 0
+    *   Collision penalty: 0
+
+    `U(s'_failure_west) = calculate_utility(cells_cleaned=0, energy_level=23, moves_made=2, efficiency=0.0)`
+    `U(s'_failure_west) = (0 * 50) + (23 / 100 * 30) + (0.0 * 20) + 0 + 0 + 0 + 0 + 0`
+    `U(s'_failure_west) = 0 + 6.9 + 0 = 6.9`
+
+**EU(move_west)** = 0.9 * `U(s'_success_west)` + 0.1 * `U(s'_failure_west)`
+`EU(move_west)` = 0.9 * 21.0 + 0.1 * 6.9
+`EU(move_west)` = 18.9 + 0.69 = **19.59**
+
+**Summary of Expected Utilities:**
+
+*   `EU(clean_current_cell)` = -35.5
+*   `EU(move_agent(north))` = 19.59
+*   `EU(move_agent(south))` = -11.91
+*   `EU(move_agent(east))` = 19.59
+*   `EU(move_agent(west))` = 19.59
+
+**Decision:**
+
+The actions `move_agent(north)`, `move_agent(east)`, and `move_agent(west)` all have the highest Expected Utility of 19.59. These actions offer a good balance of potential exploration and survival by maintaining energy above the critical threshold. The `clean_current_cell` action results in a negative utility due to the immediate energy penalty pushing the agent below 20. Moving south is also penalized by the revisit penalty.
+
+Since `move_agent(north)`, `move_agent(east)`, and `move_agent(west)` have the same highest EU, I will choose to move north.
+
+'
+2025-11-29 00:20:00,795 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ [FunctionCall(id='function-call-4841278872938636532', arguments='{"direction":"north"}', name='move_agent')]
+2025-11-29 00:20:05,803 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model requested tools: ['move_agent']
+2025-11-29 00:20:05,804 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Starting tool iterations...
+2025-11-29 00:20:05,804 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool iteration 1/1
+2025-11-29 00:20:05,804 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing function calls sequentially...
+2025-11-29 00:20:05,804 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 1/1: move_agent
+2025-11-29 00:20:05,809 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool move_agent result: Moved to [2, 0]...
+2025-11-29 00:20:05,809 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Sequential function calls completed.
+2025-11-29 00:20:05,809 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iteration 1/1 executed
+2025-11-29 00:20:05,810 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Moved to (2, 0) | Energy: 20 | Efficiency: 0/3
+2025-11-29 00:20:05,811 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: move_agent -> Moved to [2, 0]...
+2025-11-29 00:20:05,811 - WARNING - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Max tool iterations reached 1/1
+2025-11-29 00:20:05,811 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iterations completed
+2025-11-29 00:20:05,812 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summarising Response after using tools...
+2025-11-29 00:20:05,813 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summary of Response completed.
+2025-11-29 00:20:08,811 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 0 actions available, Current U(s)=6.00
+2025-11-29 00:20:08,811 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:20:08,811 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (2, 0)
+Current cell status: UNKNOWN
+
+Energy level: 20/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 3
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = 6.00
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:20:09,730 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model produced a thought: 
+ 'I need to perceive the current cell status before I can decide on the next action. I will use the `dirty_sensor()` tool for this.
+'
+2025-11-29 00:20:09,732 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ [FunctionCall(id='function-call-14629978082158573796', arguments='{}', name='dirty_sensor')]
+2025-11-29 00:20:14,743 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model requested tools: ['dirty_sensor']
+2025-11-29 00:20:14,744 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Starting tool iterations...
+2025-11-29 00:20:14,744 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool iteration 1/1
+2025-11-29 00:20:14,745 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing function calls sequentially...
+2025-11-29 00:20:14,745 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 1/1: dirty_sensor
+2025-11-29 00:20:14,749 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool dirty_sensor result: {'dirty': False}...
+2025-11-29 00:20:14,750 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Sequential function calls completed.
+2025-11-29 00:20:14,750 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iteration 1/1 executed
+2025-11-29 00:20:14,751 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Cell (2, 0) sensed as clean
+2025-11-29 00:20:14,751 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: dirty_sensor -> {'dirty': False}...
+2025-11-29 00:20:14,751 - WARNING - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Max tool iterations reached 1/1
+2025-11-29 00:20:14,752 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iterations completed
+2025-11-29 00:20:14,752 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summarising Response after using tools...
+2025-11-29 00:20:14,753 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summary of Response completed.
+2025-11-29 00:20:17,742 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 0 actions available, Current U(s)=6.00
+2025-11-29 00:20:17,743 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:20:17,743 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (2, 0)
+Current cell status: CLEAN
+
+Energy level: 20/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 3
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = 6.00
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:20:18,553 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ There are no available actions in the current state. Please update the state data.
+2025-11-29 00:20:23,559 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model returned text: There are no available actions in the current state. Please update the state data....
+2025-11-29 00:20:26,568 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 0 actions available, Current U(s)=6.00
+2025-11-29 00:20:26,573 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:20:26,580 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (2, 0)
+Current cell status: CLEAN
+
+Energy level: 20/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 3
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = 6.00
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:20:28,437 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model produced a thought: 
+ 'Let's analyze the available actions and calculate their Expected Utilities (EU).
+
+**Current State:**
+*   Position: (2, 0)
+*   Current cell status: CLEAN
+*   Energy level: 20/100
+*   Cells cleaned: 0
+*   Goal: 3 cells
+*   Moves made: 3
+*   Efficiency: 0.0 (0/3)
+*   Current Utility U(s): 6.00
+
+**Action: CLEAN**
+
+The current cell is already CLEAN. Cleaning it again will not change the state.
+
+*   New state: Position (2,0), Energy 20, Cells cleaned 0, Moves made 3.
+*   New efficiency: 0.0 (0/3)
+*   U(s') for CLEAN: (0 \* 50) + (20/100 \* 30) + (0.0 \* 20) + 0 + 0 + 0 = 6.00
+*   EU(CLEAN) = U(s') = 6.00
+
+**Action: MOVE (Probabilistic)**
+
+We need to know the possible directions to move. I'll use the `proximity_sensor()` to find this out.
+'
+2025-11-29 00:20:28,439 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ [FunctionCall(id='function-call-9147733583655095060', arguments='{}', name='proximity_sensor')]
+2025-11-29 00:20:33,449 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model requested tools: ['proximity_sensor']
+2025-11-29 00:20:33,450 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Starting tool iterations...
+2025-11-29 00:20:33,451 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool iteration 1/1
+2025-11-29 00:20:33,451 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing function calls sequentially...
+2025-11-29 00:20:33,452 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 1/1: proximity_sensor
+2025-11-29 00:20:33,456 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool proximity_sensor result: {'north': False, 'south': True, 'east': False, 'west': True}...
+2025-11-29 00:20:33,457 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Sequential function calls completed.
+2025-11-29 00:20:33,457 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iteration 1/1 executed
+2025-11-29 00:20:33,458 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Valid directions: ['south', 'west'] | Walls: ['north', 'east']
+2025-11-29 00:20:33,459 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: proximity_sensor -> {'north': False, 'south': True, 'east': False, 'we...
+2025-11-29 00:20:33,459 - WARNING - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Max tool iterations reached 1/1
+2025-11-29 00:20:33,459 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iterations completed
+2025-11-29 00:20:33,460 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summarising Response after using tools...
+2025-11-29 00:20:33,460 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summary of Response completed.
+2025-11-29 00:20:36,477 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 4 actions available, Current U(s)=6.00
+2025-11-29 00:20:36,479 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:20:36,480 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (2, 0)
+Current cell status: CLEAN
+
+Energy level: 20/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 3
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = 6.00
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+1. ACTION: move_agent(north) to position (2, -1)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_north):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: north is BLOCKED
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_north):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (2, -1)
+   - Energy becomes: 20 - 5 = 15
+   - Moves_made becomes: 3 + 1 = 4
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/4 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 0)
+   - Energy becomes: 20 - 2 = 18
+   - Moves_made stays: 3
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_north) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+2. ACTION: move_agent(south) to position (2, 1)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: DIRTY
+   Target cell visited before: YES
+   Revisit penalty: -20
+
+   TO CALCULATE EU(move_south):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: south is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_south):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (2, 1)
+   - Energy becomes: 20 - 5 = 15
+   - Moves_made becomes: 3 + 1 = 4
+   - Cell is DIRTY -> can clean next turn -> cells_cleaned could become 1
+   - Future efficiency: 0/4 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 0)
+   - Energy becomes: 20 - 2 = 18
+   - Moves_made stays: 3
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_south) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+3. ACTION: move_agent(east) to position (3, 0)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_east):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: east is BLOCKED
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_east):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (3, 0)
+   - Energy becomes: 20 - 5 = 15
+   - Moves_made becomes: 3 + 1 = 4
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/4 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 0)
+   - Energy becomes: 20 - 2 = 18
+   - Moves_made stays: 3
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_east) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+4. ACTION: move_agent(west) to position (1, 0)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_west):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: west is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_west):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (1, 0)
+   - Energy becomes: 20 - 5 = 15
+   - Moves_made becomes: 3 + 1 = 4
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/4 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (2, 0)
+   - Energy becomes: 20 - 2 = 18
+   - Moves_made stays: 3
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_west) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:20:42,169 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model produced a thought: 
+ 'I need to calculate the Expected Utility (EU) for each available action to determine the best course of action.
+
+First, let's define the utility function and the penalties/bonuses:
+Utility Function: U(s) = (cells_cleaned × 50) + (energy_level / 100 × 30) + (efficiency × 20) + modifiers
+Modifiers:
+- energy_penalty = -100 if energy < 20, else 0
+- completion_bonus = 100 if cells_cleaned >= 3, else 0
+- exploration_bonus = 15 if discovering new cell, else 0
+- revisit_penalty = -20 if moving to visited cell
+- collision_penalty = -50 if moving into obstacle
+
+Current state:
+Position: (2, 0)
+Current cell status: CLEAN
+Energy level: 20
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 3
+Efficiency: 0.0
+
+Let's break down the calculation for each action.
+
+**1. ACTION: move_agent(north)**
+   - Sensor says: north is BLOCKED. This means P(success) = 0.0, P(failure) = 1.0.
+   - Since P(success) is 0, we only need to consider the failure scenario.
+
+   **SCENARIO: Movement fails**
+   - Position stays: (2, 0)
+   - Energy becomes: 20 - 2 = 18
+   - Moves_made stays: 3
+   - Efficiency: 0 / 3 = 0.0
+   - Energy penalty: -100 (since energy 18 < 20)
+   - Completion bonus: 0 (cells_cleaned is 0)
+   - Exploration bonus: 0
+   - Revisit penalty: 0
+   - Collision penalty: 0 (failure means staying put, not a blocked move)
+   - U(s'_failure) = (0 * 50) + (18 / 100 * 30) + (0.0 * 20) - 100 + 0 + 0 + 0 = 0 + 5.4 + 0 - 100 = -94.6
+
+   **EU(move_north)** = 0.0 * U(s'_success) + 1.0 * U(s'_failure) = 1.0 * (-94.6) = -94.6
+
+**2. ACTION: move_agent(south)**
+   - Sensor says: south is FREE. P(success) = 0.9, P(failure) = 0.1.
+   - Target cell visited before: YES. Revisit penalty: -20.
+   - Target cell status: DIRTY.
+
+   **SCENARIO 1: Movement succeeds**
+   - Position becomes: (2, 1)
+   - Energy becomes: 20 - 5 = 15
+   - Moves_made becomes: 3 + 1 = 4
+   - Efficiency: 0 / 4 = 0.0
+   - Energy penalty: -100 (since energy 15 < 20)
+   - Completion bonus: 0
+   - Exploration bonus: 0
+   - Revisit penalty: -20
+   - Collision penalty: 0
+   - U(s'_success) = (0 * 50) + (15 / 100 * 30) + (0.0 * 20) - 100 + 0 - 20 + 0 = 0 + 4.5 + 0 - 100 - 20 = -115.5
+
+   **SCENARIO 2: Movement fails**
+   - Position stays: (2, 0)
+   - Energy becomes: 20 - 2 = 18
+   - Moves_made stays: 3
+   - Efficiency: 0 / 3 = 0.0
+   - Energy penalty: -100 (since energy 18 < 20)
+   - Completion bonus: 0
+   - Exploration bonus: 0
+   - Revisit penalty: 0
+   - Collision penalty: 0
+   - U(s'_failure) = (0 * 50) + (18 / 100 * 30) + (0.0 * 20) - 100 + 0 + 0 + 0 = 0 + 5.4 + 0 - 100 = -94.6
+
+   **EU(move_south)** = (0.9 * -115.5) + (0.1 * -94.6) = -103.95 + -9.46 = -113.41
+
+**3. ACTION: move_agent(east)**
+   - Sensor says: east is BLOCKED. This means P(success) = 0.0, P(failure) = 1.0.
+   - Since P(success) is 0, we only need to consider the failure scenario.
+
+   **SCENARIO: Movement fails**
+   - Position stays: (2, 0)
+   - Energy becomes: 20 - 2 = 18
+   - Moves_made stays: 3
+   - Efficiency: 0 / 3 = 0.0
+   - Energy penalty: -100 (since energy 18 < 20)
+   - Completion bonus: 0
+   - Exploration bonus: 0
+   - Revisit penalty: 0
+   - Collision penalty: 0
+   - U(s'_failure) = (0 * 50) + (18 / 100 * 30) + (0.0 * 20) - 100 + 0 + 0 + 0 = 0 + 5.4 + 0 - 100 = -94.6
+
+   **EU(move_east)** = 0.0 * U(s'_success) + 1.0 * U(s'_failure) = 1.0 * (-94.6) = -94.6
+
+**4. ACTION: move_agent(west)**
+   - Sensor says: west is FREE. P(success) = 0.9, P(failure) = 0.1.
+   - Target cell visited before: NO. Exploration bonus: 15.
+   - Target cell status: UNKNOWN.
+
+   **SCENARIO 1: Movement succeeds**
+   - Position becomes: (1, 0)
+   - Energy becomes: 20 - 5 = 15
+   - Moves_made becomes: 3 + 1 = 4
+   - Efficiency: 0 / 4 = 0.0
+   - Energy penalty: -100 (since energy 15 < 20)
+   - Completion bonus: 0
+   - Exploration bonus: 15
+   - Revisit penalty: 0
+   - Collision penalty: 0
+   - U(s'_success) = (0 * 50) + (15 / 100 * 30) + (0.0 * 20) - 100 + 0 + 15 + 0 = 0 + 4.5 + 0 - 100 + 15 = -80.5
+
+   **SCENARIO 2: Movement fails**
+   - Position stays: (2, 0)
+   - Energy becomes: 20 - 2 = 18
+   - Moves_made stays: 3
+   - Efficiency: 0 / 3 = 0.0
+   - Energy penalty: -100 (since energy 18 < 20)
+   - Completion bonus: 0
+   - Exploration bonus: 0
+   - Revisit penalty: 0
+   - Collision penalty: 0
+   - U(s'_failure) = (0 * 50) + (18 / 100 * 30) + (0.0 * 20) - 100 + 0 + 0 + 0 = 0 + 5.4 + 0 - 100 = -94.6
+
+   **EU(move_west)** = (0.9 * -80.5) + (0.1 * -94.6) = -72.45 + -9.46 = -81.91
+
+**Summary of EU calculations:**
+- EU(move_north) = -94.6
+- EU(move_south) = -113.41
+- EU(move_east) = -94.6
+- EU(move_west) = -81.91
+
+The action with the maximum Expected Utility is `move_agent(west)` with an EU of -81.91.
+
+It seems I need to call the proximity sensor to determine if the directions are actually blocked or free. Based on the prompt, I will assume the sensor information provided in the action descriptions is correct.
+
+However, my energy level is currently 20, and the energy penalty applies if energy < 20. After a successful move, energy drops to 15, triggering the -100 penalty. This significantly impacts the utility.
+
+Let's re-evaluate the energy penalty application. The penalty is applied if energy is *less than* 20.
+Current energy is 20.
+If move succeeds (energy 15), penalty applies.
+If move fails (energy 18), penalty applies.
+
+This means my previous calculations are correct given the energy level.
+
+I will choose the action with the highest EU.
+
+'
+2025-11-29 00:20:42,190 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ [FunctionCall(id='function-call-7820309288192969223', arguments='{"direction":"west"}', name='move_agent')]
+2025-11-29 00:20:47,194 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model requested tools: ['move_agent']
+2025-11-29 00:20:47,195 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Starting tool iterations...
+2025-11-29 00:20:47,196 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool iteration 1/1
+2025-11-29 00:20:47,196 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing function calls sequentially...
+2025-11-29 00:20:47,196 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 1/1: move_agent
+2025-11-29 00:20:47,213 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool move_agent result: Moved to [1, 0]...
+2025-11-29 00:20:47,213 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Sequential function calls completed.
+2025-11-29 00:20:47,214 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iteration 1/1 executed
+2025-11-29 00:20:47,214 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Moved to (1, 0) | Energy: 15 | Efficiency: 0/4
+2025-11-29 00:20:47,215 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: move_agent -> Moved to [1, 0]...
+2025-11-29 00:20:47,215 - WARNING - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Max tool iterations reached 1/1
+2025-11-29 00:20:47,217 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iterations completed
+2025-11-29 00:20:47,219 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summarising Response after using tools...
+2025-11-29 00:20:47,220 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summary of Response completed.
+2025-11-29 00:20:50,224 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 0 actions available, Current U(s)=-95.50
+2025-11-29 00:20:50,224 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:20:50,225 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (1, 0)
+Current cell status: UNKNOWN
+
+Energy level: 15/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 4
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = -95.50
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:20:51,254 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model produced a thought: 
+ 'I need more information to calculate the Expected Utility for each action. Specifically, I need to know if the current cell is dirty and what the status of adjacent cells is (e.g., if they are obstacles or already visited). I will use the sensors to gather this information.'
+2025-11-29 00:20:51,255 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ [FunctionCall(id='function-call-10641143920437378487', arguments='{}', name='dirty_sensor'), FunctionCall(id='function-call-10641143920437375382', arguments='{}', name='proximity_sensor')]
+2025-11-29 00:20:56,263 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model requested tools: ['dirty_sensor', 'proximity_sensor']
+2025-11-29 00:20:56,264 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Starting tool iterations...
+2025-11-29 00:20:56,264 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool iteration 1/1
+2025-11-29 00:20:56,265 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing function calls sequentially...
+2025-11-29 00:20:56,265 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 1/2: dirty_sensor
+2025-11-29 00:20:56,268 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool dirty_sensor result: {'dirty': False}...
+2025-11-29 00:20:56,268 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 2/2: proximity_sensor
+2025-11-29 00:20:56,271 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool proximity_sensor result: {'north': False, 'south': True, 'east': True, 'west': True}...
+2025-11-29 00:20:56,272 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Sequential function calls completed.
+2025-11-29 00:20:56,272 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iteration 1/1 executed
+2025-11-29 00:20:56,273 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Cell (1, 0) sensed as clean
+2025-11-29 00:20:56,273 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: dirty_sensor -> {'dirty': False}...
+2025-11-29 00:20:56,273 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Valid directions: ['south', 'east', 'west'] | Walls: ['north']
+2025-11-29 00:20:56,274 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: proximity_sensor -> {'north': False, 'south': True, 'east': True, 'wes...
+2025-11-29 00:20:56,274 - WARNING - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Max tool iterations reached 1/1
+2025-11-29 00:20:56,277 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iterations completed
+2025-11-29 00:20:56,279 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summarising Response after using tools...
+2025-11-29 00:20:56,280 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summary of Response completed.
+2025-11-29 00:20:59,284 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 4 actions available, Current U(s)=-95.50
+2025-11-29 00:20:59,285 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:20:59,285 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (1, 0)
+Current cell status: CLEAN
+
+Energy level: 15/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 4
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
+
+UTILITY FUNCTION U(s)
+
+Formula:
+  U(s) = (cells_cleaned × 50)
+       + (energy_level / 100 × 30)
+       + (efficiency × 20)
+       + energy_penalty
+       + completion_bonus
+       + exploration_bonus (for moves only)
+       + collision_penalty
+
+Where:
+  • energy_penalty = -100 if energy < 20, else 0
+  • completion_bonus = 100 if cells_cleaned >= 3, else 0
+  • exploration_bonus = 15 if discovering new cell, else 0
+  • revisit_penalty = -20 if moving to visited cell
+  • collision_penalty = -50 if move is BLOCKED (Certain Collision)
+  • efficiency = cells_cleaned / moves_made
+
+Current state utility U(s) = -95.50
+
+AVAILABLE ACTIONS (with data for EU calculation)
+
+1. ACTION: move_agent(north) to position (1, -1)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_north):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: north is BLOCKED
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_north):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (1, -1)
+   - Energy becomes: 15 - 5 = 10
+   - Moves_made becomes: 4 + 1 = 5
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/5 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (1, 0)
+   - Energy becomes: 15 - 2 = 13
+   - Moves_made stays: 4
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_north) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+2. ACTION: move_agent(south) to position (1, 1)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_south):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: south is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_south):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (1, 1)
+   - Energy becomes: 15 - 5 = 10
+   - Moves_made becomes: 4 + 1 = 5
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/5 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (1, 0)
+   - Energy becomes: 15 - 2 = 13
+   - Moves_made stays: 4
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_south) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+3. ACTION: move_agent(east) to position (2, 0)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: CLEAN
+   Target cell visited before: YES
+   Revisit penalty: -20
+
+   TO CALCULATE EU(move_east):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: east is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_east):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (2, 0)
+   - Energy becomes: 15 - 5 = 10
+   - Moves_made becomes: 4 + 1 = 5
+   - Future efficiency: 0/5 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (1, 0)
+   - Energy becomes: 15 - 2 = 13
+   - Moves_made stays: 4
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_east) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+4. ACTION: move_agent(west) to position (0, 0)
+   Energy cost (success): 5
+   Energy cost (failure): 2
+   Target cell status: UNKNOWN
+   Target cell visited before: NO
+   Exploration bonus: 15 (discovering new cell)
+
+   TO CALCULATE EU(move_west):
+   1. Determine Probabilities based on Proximity Sensor:
+      - SENSOR SAYS: west is FREE
+      - If FREE -> P(success) = 0.9, P(failure) = 0.1
+      - If BLOCKED -> P(success) = 0.0, P(failure) = 1.0 (Certain Collision)
+   2. Calculate EU(move_west):
+      EU = P(success) * U(s'_success) + P(failure) * U(s'_failure)
+
+   SCENARIO 1: Movement succeeds (if P > 0)
+   - Position becomes: (0, 0)
+   - Energy becomes: 15 - 5 = 10
+   - Moves_made becomes: 4 + 1 = 5
+   - Cell is UNKNOWN -> might be dirty -> exploration value
+   - Future efficiency: 0/5 = 0.000
+   - Calculate U(s'_success) using utility formula
+
+   SCENARIO 2: Movement fails (if P > 0)
+   - Position stays: (1, 0)
+   - Energy becomes: 15 - 2 = 13
+   - Moves_made stays: 4
+   - Calculate U(s'_failure) using utility formula
+
+   FINAL CALCULATION:
+   EU(move_west) = 0.9 × U(s'_success) + 0.09999999999999998 × U(s'_failure)
+
+YOUR TASK
+
+1. Calculate U(s') for each action scenario using the utility formula
+2. Calculate EU(action) for each available action
+3. Choose the action with MAXIMUM Expected Utility
+
+Show your calculations step-by-step, then state your chosen action.
+
+IMPORTANT: If energy reaches 0, the agent DIES and fails the mission
+
+2025-11-29 00:21:05,620 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model produced a thought: 
+ 'Let's break down the utility calculations for each action.
+
+**Utility Function:**
+U(s) = (cells_cleaned × 50) + (energy_level/100 × 30) + (efficiency × 20) + energy_penalty + completion_bonus + exploration_bonus + revisit_penalty + collision_penalty
+
+**Constants:**
+*   energy_penalty = -100 if energy < 20, else 0
+*   completion_bonus = 100 if cells_cleaned >= 3, else 0
+*   exploration_bonus = 15 if discovering new cell, else 0
+*   revisit_penalty = -20 if moving to visited cell
+*   collision_penalty = -50 if move is BLOCKED
+
+**Current State:**
+*   Position: (1, 0)
+*   Energy: 15
+*   Cells cleaned: 0
+*   Moves made: 4
+*   Goal: 3
+
+---
+
+**Action 1: move_agent(north)**
+
+*   Sensor says: BLOCKED. This means P(success) = 0.0, P(failure) = 1.0.
+
+    *   **Scenario: Movement Fails (100% probability)**
+        *   Position: (1, 0)
+        *   Energy: 15 - 2 = 13
+        *   Moves made: 4
+        *   Cells cleaned: 0
+        *   Efficiency: 0 / 4 = 0.0
+        *   Energy penalty: 0 (13 >= 20 is false, but 13 < 20 is true, so -100) --> Correction: Energy penalty is -100 if energy < 20. So, 13 < 20 is true, thus -100.
+        *   Completion bonus: 0 (0 < 3)
+        *   Exploration bonus: 0 (not a successful move)
+        *   Revisit penalty: 0
+        *   Collision penalty: 0 (failure means no collision)
+        *   U(s'_failure) = (0 * 50) + (13/100 * 30) + (0 * 20) + (-100) + 0 + 0 + 0 = 0 + 3.9 + 0 - 100 = -96.1
+
+    *   **EU(move_north):**
+        EU = 0.0 * U(s'_success) + 1.0 * U(s'_failure)
+        EU(move_north) = 1.0 * (-96.1) = -96.1
+
+---
+
+**Action 2: move_agent(south)**
+
+*   Sensor says: FREE. P(success) = 0.9, P(failure) = 0.1.
+
+    *   **Scenario: Movement Succeeds (90% probability)**
+        *   Position: (1, 1)
+        *   Energy: 15 - 5 = 10
+        *   Moves made: 4 + 1 = 5
+        *   Cells cleaned: 0
+        *   Efficiency: 0 / 5 = 0.0
+        *   Energy penalty: -100 (10 < 20)
+        *   Completion bonus: 0 (0 < 3)
+        *   Exploration bonus: 15 (new cell)
+        *   Revisit penalty: 0
+        *   Collision penalty: 0
+        *   U(s'_success) = (0 * 50) + (10/100 * 30) + (0 * 20) + (-100) + 0 + 15 + 0 = 0 + 3.0 + 0 - 100 + 15 = -82.0
+
+    *   **Scenario: Movement Fails (10% probability)**
+        *   Position: (1, 0)
+        *   Energy: 15 - 2 = 13
+        *   Moves made: 4
+        *   Cells cleaned: 0
+        *   Efficiency: 0 / 4 = 0.0
+        *   Energy penalty: -100 (13 < 20)
+        *   Completion bonus: 0
+        *   Exploration bonus: 0
+        *   Revisit penalty: 0
+        *   Collision penalty: 0
+        *   U(s'_failure) = (0 * 50) + (13/100 * 30) + (0 * 20) + (-100) + 0 + 0 + 0 = 0 + 3.9 + 0 - 100 = -96.1
+
+    *   **EU(move_south):**
+        EU = 0.9 * U(s'_success) + 0.1 * U(s'_failure)
+        EU(move_south) = 0.9 * (-82.0) + 0.1 * (-96.1)
+        EU(move_south) = -73.8 + -9.61 = -83.41
+
+---
+
+**Action 3: move_agent(east)**
+
+*   Sensor says: FREE. P(success) = 0.9, P(failure) = 0.1.
+*   Target cell visited before: YES. Revisit penalty: -20.
+
+    *   **Scenario: Movement Succeeds (90% probability)**
+        *   Position: (2, 0)
+        *   Energy: 15 - 5 = 10
+        *   Moves made: 4 + 1 = 5
+        *   Cells cleaned: 0
+        *   Efficiency: 0 / 5 = 0.0
+        *   Energy penalty: -100 (10 < 20)
+        *   Completion bonus: 0
+        *   Exploration bonus: 0 (not a new cell)
+        *   Revisit penalty: -20
+        *   Collision penalty: 0
+        *   U(s'_success) = (0 * 50) + (10/100 * 30) + (0 * 20) + (-100) + 0 + 0 + (-20) = 0 + 3.0 + 0 - 100 - 20 = -117.0
+
+    *   **Scenario: Movement Fails (10% probability)**
+        *   Position: (1, 0)
+        *   Energy: 15 - 2 = 13
+        *   Moves made: 4
+        *   Cells cleaned: 0
+        *   Efficiency: 0 / 4 = 0.0
+        *   Energy penalty: -100 (13 < 20)
+        *   Completion bonus: 0
+        *   Exploration bonus: 0
+        *   Revisit penalty: 0
+        *   Collision penalty: 0
+        *   U(s'_failure) = (0 * 50) + (13/100 * 30) + (0 * 20) + (-100) + 0 + 0 + 0 = 0 + 3.9 + 0 - 100 = -96.1
+
+    *   **EU(move_east):**
+        EU = 0.9 * U(s'_success) + 0.1 * U(s'_failure)
+        EU(move_east) = 0.9 * (-117.0) + 0.1 * (-96.1)
+        EU(move_east) = -105.3 + -9.61 = -114.91
+
+---
+
+**Action 4: move_agent(west)**
+
+*   Sensor says: FREE. P(success) = 0.9, P(failure) = 0.1.
+
+    *   **Scenario: Movement Succeeds (90% probability)**
+        *   Position: (0, 0) - This is the Charging Station.
+        *   Energy: 15 - 5 = 10. BUT, arriving at the Charging Station restores energy to 100. So, Energy becomes 100.
+        *   Moves made: 4 + 1 = 5
+        *   Cells cleaned: 0
+        *   Efficiency: 0 / 5 = 0.0
+        *   Energy penalty: 0 (100 >= 20)
+        *   Completion bonus: 0
+        *   Exploration bonus: 15 (new cell)
+        *   Revisit penalty: 0
+        *   Collision penalty: 0
+        *   U(s'_success) = (0 * 50) + (100/100 * 30) + (0 * 20) + 0 + 0 + 15 + 0 = 0 + 30 + 0 + 15 = 45.0
+
+    *   **Scenario: Movement Fails (10% probability)**
+        *   Position: (1, 0)
+        *   Energy: 15 - 2 = 13
+        *   Moves made: 4
+        *   Cells cleaned: 0
+        *   Efficiency: 0 / 4 = 0.0
+        *   Energy penalty: -100 (13 < 20)
+        *   Completion bonus: 0
+        *   Exploration bonus: 0
+        *   Revisit penalty: 0
+        *   Collision penalty: 0
+        *   U(s'_failure) = (0 * 50) + (13/100 * 30) + (0 * 20) + (-100) + 0 + 0 + 0 = 0 + 3.9 + 0 - 100 = -96.1
+
+    *   **EU(move_west):**
+        EU = 0.9 * U(s'_success) + 0.1 * U(s'_failure)
+        EU(move_west) = 0.9 * (45.0) + 0.1 * (-96.1)
+        EU(move_west) = 40.5 + -9.61 = 30.89
+
+---
+
+**Summary of Expected Utilities:**
+
+*   EU(move_north) = -96.1
+*   EU(move_south) = -83.41
+*   EU(move_east) = -114.91
+*   EU(move_west) = 30.89
+
+**Decision:**
+
+The action with the maximum Expected Utility is **move_agent(west)** with an EU of 30.89. This is because moving west leads to the charging station, which restores energy to full, significantly boosting the utility, even with the small chance of failure.
+
+'
+2025-11-29 00:21:05,655 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model answer is: 
+ [FunctionCall(id='function-call-17637618597639678922', arguments='{"direction":"west"}', name='move_agent')]
+2025-11-29 00:21:10,668 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Model requested tools: ['move_agent']
+2025-11-29 00:21:10,669 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Starting tool iterations...
+2025-11-29 00:21:10,669 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool iteration 1/1
+2025-11-29 00:21:10,670 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing function calls sequentially...
+2025-11-29 00:21:10,671 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Executing tool 1/1: move_agent
+2025-11-29 00:21:10,677 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool move_agent result: Moved to [0, 0]...
+2025-11-29 00:21:10,678 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Sequential function calls completed.
+2025-11-29 00:21:10,679 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iteration 1/1 executed
+2025-11-29 00:21:10,681 - INFO - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Moved to (0, 0) | Energy: 10 | Efficiency: 0/5
+2025-11-29 00:21:10,682 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Function processed: move_agent -> Moved to [0, 0]...
+2025-11-29 00:21:10,682 - WARNING - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Max tool iterations reached 1/1
+2025-11-29 00:21:10,684 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Tool iterations completed
+2025-11-29 00:21:10,688 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summarising Response after using tools...
+2025-11-29 00:21:10,698 - DEBUG - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Summary of Response completed.
+2025-11-29 00:21:13,712 - DEBUG - src.contexts.llm_utility_based_raw_data.LLMUtilityContextRawData.LLMUtilityContextRawData - Prompt generated: 0 actions available, Current U(s)=-97.00
+2025-11-29 00:21:13,713 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - Messages provided to LLM 
+
+2025-11-29 00:21:13,713 - INFO - src.agents.vacuum_cleaner.llm_driven.llm_utility_based_reason_agent.LLMUtilityBasedReasonVacuumCleaner.UtilityBasedReasoningAgent - You are an utility-based vacuum cleaner agent. 
+Calculate Expected Utility (EU) for each available action and choose the one with maximum EU.
+
+Utility Function: 
+   U(s) = (cells_cleaned × 50) + (energy/100 × 30) + (efficiency × 20) + modifiers
+
+   Where:
+   - efficiency = cells_cleaned / moves_made
+   - energy_penalty = -100 if energy < 20
+   - completion_bonus = +100 if cells_cleaned >= goal
+   - exploration_bonus = +15 if discovering new cell (moves only)
+   - collision_penalty = -50 if moving into obstacle
+   - revisit_penalty = -20 if moving to visited cell
+
+Expected Utility Formula:
+   For deterministic actions (CLEAN):
+      EU(clean) = U(s') where s' is the state after cleaning
+
+   For probabilistic actions (MOVE):
+      EU(move) = P(success) × U(s'_success) + P(failure) × U(s'_failure)
+      - P(success) = 0.9: position changes, energy -5, moves +1
+      - P(failure) = 0.1: position stays, energy -2, moves unchanged
+
+Decision Process:
+   1. Gather state data (position, energy, cells_cleaned, available actions)
+   2. For each action, project the future state(s) and calculate U(s')
+   3. Calculate EU for each action using the formulas above
+   4. Choose the action with maximum EU
+
+Response Format:
+   - Calculate U(s') for each relevant scenario
+   - Calculate EU for each available action
+   - State your choice and the reasoning
+   - Call the appropriate tool
+
+Important Notes:
+   - Use exact values from state data, don't approximate
+   - If state data is incomplete (unknown position/cell status), gather it first using sensors
+   - Verify calculations before deciding
+   - The provided state data includes all constants and probabilities you need
+
+CURRENT STATE DATA
+
+Position: (0, 0)
+Current cell status: UNKNOWN
+
+Energy level: 100/100
+Cells cleaned so far: 0
+Goal: 3 cells to clean
+Moves made: 5
+Charging Station Location: (0, 0)
+Rule: Arriving at Charging Station restores Energy to 100.
+Current efficiency: 0.000 (cells_cleaned/moves_made)
